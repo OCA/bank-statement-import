@@ -607,6 +607,3 @@ msgstr "spatie"
 #: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__tab
 msgid "tab"
 msgstr "tab"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Laatst gewijzigt op"

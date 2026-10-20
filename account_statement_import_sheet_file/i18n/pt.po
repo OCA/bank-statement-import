@@ -609,7 +609,3 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__tab
 msgid "tab"
 msgstr ""
-
-#, fuzzy
-#~ msgid "Last Modified on"
-#~ msgstr "Última Modificação Feita em"

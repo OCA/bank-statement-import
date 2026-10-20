@@ -641,35 +641,3 @@ msgstr "espacio"
 #: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__tab
 msgid "tab"
 msgstr "tabulación"
-
-#, fuzzy
-#~ msgid ""
-#~ "<span class=\"fa fa-info-circle\"/> Add the column names or column number "
-#~ "(when the file has no header).\n"
-#~ "                                You can concatenate multiple columns in "
-#~ "the file into the same field, indicating the\n"
-#~ "                                column names or numbers separated by "
-#~ "comma."
-#~ msgstr ""
-#~ "<span class=\"fa fa-info-circle\"/> Agregue los nombres de columna o el "
-#~ "número de columna (cuando el archivo no tiene encabezado).\n"
-#~ "                                Puede concatenar varias columnas en el "
-#~ "archivo en el mismo campo, indicando el\n"
-#~ "                                nombres de columnas o números separados "
-#~ "por comas."
-
-#, fuzzy
-#~ msgid ""
-#~ "<span class=\"fa fa-info-circle\"/> indicate the column number in the "
-#~ "Columns section. The first column is 0."
-#~ msgstr ""
-#~ "<span class=\"fa fa-info-circle\"/> indique el número de columna en la "
-#~ "sección Columnas. La primera columna es 0."
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificación en"
-
-#, fuzzy
-#~ msgid "Use amount_column OR (amount_debit_column AND amount_credit_column)."
-#~ msgstr ""
-#~ "Usar amount_column OR (amount_debit_column AND amount_credit_column)."

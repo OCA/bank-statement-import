@@ -5,18 +5,21 @@
 # Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from base64 import b64encode
 from decimal import Decimal
 from os import path
 from unittest.mock import Mock
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import common
-from odoo.tools import float_round, mute_logger
+from odoo.tools import BinaryBytes, float_round, mute_logger
+from odoo.tools.mimetypes import MIMETYPE_HEAD_SIZE
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
-class TestAccountStatementImportSheetFile(common.TransactionCase):
+class TestAccountStatementImportSheetFile(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -100,7 +103,7 @@ class TestAccountStatementImportSheetFile(common.TransactionCase):
             data = file.read()
             if encoding:
                 data = data.encode(encoding)
-            return b64encode(data)
+            return BinaryBytes(data)
 
     def test_import_csv_file(self):
         wizard = self._get_import_wizard("fixtures/sample_statement_en.csv")
@@ -112,6 +115,12 @@ class TestAccountStatementImportSheetFile(common.TransactionCase):
         self.assertEqual(line.payment_ref, "Your best supplier on 12/15/2018")
         self.assertEqual(line.partner_name, "John Doe")
         self.assertEqual(line.account_number, "123456789")
+
+    def test_csv_file_with_control_character_after_head(self):
+        with open(self._get_file_path("fixtures/sample_statement_en.csv"), "rb") as f:
+            data = f.read()
+        data = data * (MIMETYPE_HEAD_SIZE // len(data) + 2) + b"\x1a"
+        self.assertEqual(self.parser._get_sheet_type(data), "csv")
 
     def test_import_csv_file_without_extension(self):
         wizard = self.AccountStatementImport.with_context(
