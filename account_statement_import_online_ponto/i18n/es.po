@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-06-19 13:31+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -20,6 +21,16 @@ msgstr ""
 #: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
 msgid "%d transactions present in response data"
 msgstr "%d transacciones presentes en los datos de respuesta"
+
+#. module: account_statement_import_online_ponto
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
+msgid "Client ID"
+msgstr ""
+
+#. module: account_statement_import_online_ponto
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
+msgid "Client Secret"
+msgstr ""
 
 #. module: account_statement_import_online_ponto
 #: model:ir.model.fields,field_description:account_statement_import_online_ponto.field_online_bank_statement_provider__display_name
@@ -63,9 +74,12 @@ msgid "Interface to all interactions with Ponto API"
 msgstr "Interfaz para todas las interacciones con la API Ponto"
 
 #. module: account_statement_import_online_ponto
-#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
-msgid "Login"
-msgstr "Inicio de sesión"
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
+msgid ""
+"No bank account number configured for the journal '%(journal)s'. Please set "
+"the Account Number field in the journal configuration."
+msgstr ""
 
 #. module: account_statement_import_online_ponto
 #. odoo-python
@@ -103,13 +117,6 @@ msgid "Ponto : no token"
 msgstr "Ponto: sin ficha"
 
 #. module: account_statement_import_online_ponto
-#. odoo-python
-#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
-msgid "Ponto : wrong configuration, account %(account)s not found in %(data)s"
-msgstr ""
-"Ponto : configuración errónea, cuenta %(account)s no encontrada en %(data)s"
-
-#. module: account_statement_import_online_ponto
 #: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
 msgid "Ponto Config"
 msgstr "Config Ponto"
@@ -126,6 +133,31 @@ msgstr "Ponto Último Identificador"
 
 #. module: account_statement_import_online_ponto
 #. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+msgid ""
+"Ponto configuration error: No accounts found in your Ponto integration.\n"
+"\n"
+"Please add at least one account to your Custom Integration at https://"
+"myponto.com/"
+msgstr ""
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+msgid ""
+"Ponto configuration error: Odoo bank account number '%(account)s' not found "
+"in Ponto accounts.\n"
+"\n"
+"Available Ponto accounts:\n"
+"%(ponto_ibans)s\n"
+"\n"
+"Please verify that:\n"
+"1. The Account Number in Odoo matches a Ponto account reference\n"
+"2. The account is added to your Ponto integration\n"
+msgstr ""
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
 #: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
 msgid "Ponto obtain all new statement data for journal %s"
 msgstr ""
@@ -135,16 +167,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
 msgid ""
-"Ponto obtain statement data for journal %(journal)s from %(date_since)s to "
-"%(date_until)s"
+"Ponto obtain statement data for journal %(journal)s from %(date_since)s to %"
+"(date_until)s"
 msgstr ""
-"Ponto obtiene los datos del extracto del diario %(journal)s desde "
-"%(date_since)s hasta %(date_until)s"
-
-#. module: account_statement_import_online_ponto
-#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
-msgid "Secret Key"
-msgstr "Clave Secreta"
+"Ponto obtiene los datos del extracto del diario %(journal)s desde %"
+"(date_since)s hasta %(date_until)s"
 
 #. module: account_statement_import_online_ponto
 #: model:ir.model.fields,help:account_statement_import_online_ponto.field_online_bank_statement_provider__ponto_date_field
@@ -160,7 +187,8 @@ msgstr ""
 #: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
 msgid "Server returned status code %(response_code)s: %(response_text)s"
 msgstr ""
-"El servidor ha devuelto el código de estado %(response_code)s: %(response_text)s"
+"El servidor ha devuelto el código de estado %(response_code)s: %"
+"(response_text)s"
 
 #. module: account_statement_import_online_ponto
 #. odoo-python
@@ -172,3 +200,15 @@ msgstr "El extracto contiene transacciones: %s"
 #: model:ir.model.fields.selection,name:account_statement_import_online_ponto.selection__online_bank_statement_provider__ponto_date_field__value_date
 msgid "Value Date"
 msgstr "Fecha Valor"
+
+#~ msgid "Login"
+#~ msgstr "Inicio de sesión"
+
+#~ msgid ""
+#~ "Ponto : wrong configuration, account %(account)s not found in %(data)s"
+#~ msgstr ""
+#~ "Ponto : configuración errónea, cuenta %(account)s no encontrada en %"
+#~ "(data)s"
+
+#~ msgid "Secret Key"
+#~ msgstr "Clave Secreta"
