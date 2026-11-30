@@ -23,17 +23,13 @@ _provider_class = (
 
 
 class FixedDatetime(datetime):
-    """Serves a fixed naive UTC clock through both utcnow() and now(tz)."""
+    """Provide a fixed UTC clock through now(tz)."""
 
     fixed = datetime(2026, 10, 12, 10, 0, 0)  # Monday 10:00
 
     @classmethod
     def now(cls, tz=None):
         return cls.fixed.replace(tzinfo=tz) if tz else cls.fixed
-
-    @classmethod
-    def utcnow(cls):
-        return cls.fixed
 
 
 def _context_recorder(seen):
