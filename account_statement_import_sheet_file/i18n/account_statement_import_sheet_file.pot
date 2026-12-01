@@ -20,7 +20,7 @@ msgid "%(code)s: %(filename)s"
 msgstr ""
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid ""
 "<span class=\"fa fa-info-circle\">\n"
 "                                    Add the column names or column number (when the file has no header). You can concatenate multiple columns in the file into the same field, indicating the column names or numbers separated by comma.\n"
@@ -28,7 +28,7 @@ msgid ""
 msgstr ""
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid ""
 "<span class=\"fa fa-info-circle\">\n"
 "                                    indicate the column number in the Columns section. The first column is 0.\n"
@@ -114,7 +114,7 @@ msgid "Central European (Latin-2 / ISO 8859-2)"
 msgstr ""
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid "Columns"
 msgstr ""
 
