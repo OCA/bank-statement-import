@@ -19,12 +19,12 @@ msgstr ""
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py:0
 msgid "%(code)s: %(filename)s"
 msgstr "%(code)s: %(filename)s"
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid ""
 "<span class=\"fa fa-info-circle\">\n"
 "                                    Add the column names or column number "
@@ -41,7 +41,7 @@ msgstr ""
 "                                </span>"
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid ""
 "<span class=\"fa fa-info-circle\">\n"
 "                                    indicate the column number in the "
@@ -60,7 +60,7 @@ msgstr "Valore assoluto"
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py:0
 msgid "Account: %s; "
 msgstr "Conto: %s; "
 
@@ -81,7 +81,7 @@ msgstr "Tipo importo"
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import.py:0
 msgid "Bad file/mapping: "
 msgstr "File/mapping errato: "
 
@@ -122,7 +122,7 @@ msgstr "Analizzatore foglio importazione estratti conto bancari"
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py:0
 msgid "Bank: %s; "
 msgstr "Banca: %s; "
 
@@ -132,7 +132,7 @@ msgid "Central European (Latin-2 / ISO 8859-2)"
 msgstr "Europeo centrale (Latin-2 / ISO 8859-2)"
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid "Columns"
 msgstr "Colonne"
 
@@ -229,6 +229,8 @@ msgid "Description Column"
 msgstr "Colonna Descrizione"
 
 #. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import__display_name
 #: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__display_name
 #: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__display_name
 msgid "Display Name"
@@ -260,6 +262,8 @@ msgid "Header lines skip count"
 msgstr "Numero righe da saltare in intestazione"
 
 #. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_journal__id
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import__id
 #: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__id
 #: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__id
 msgid "ID"
@@ -340,7 +344,7 @@ msgstr "Ultimo aggiornamento il"
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py:0
 #: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__n/a
 msgid "N/A"
 msgstr "N/D"
@@ -352,7 +356,7 @@ msgstr "Nome"
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py:0
 msgid "No valid encoding was found for the attached file"
 msgstr "Nessuna codifica valida è stata trovata per il file allegato"
 
@@ -488,7 +492,7 @@ msgstr "Cinese tradizionale (big5)"
 
 #. module: account_statement_import_sheet_file
 #. odoo-python
-#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: code:addons/account_statement_import_sheet_file/wizard/account_statement_import_sheet_parser.py:0
 msgid "Transaction ID: %s; "
 msgstr "ID operazione: %s; "
 

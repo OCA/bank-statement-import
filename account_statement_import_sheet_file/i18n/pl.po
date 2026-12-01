@@ -24,10 +24,13 @@ msgid "%(code)s: %(filename)s"
 msgstr "%(code)s: %(filename)s"
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid ""
 "<span class=\"fa fa-info-circle\">\n"
-"                                    Add the column names or column number (when the file has no header). You can concatenate multiple columns in the file into the same field, indicating the column names or numbers separated by comma.\n"
+"                                    Add the column names or column number "
+"(when the file has no header). You can concatenate multiple columns in the "
+"file into the same field, indicating the column names or numbers separated "
+"by comma.\n"
 "                                </span>"
 msgstr ""
 "<span class=\"fa fa-info-circle\">\n"
@@ -37,10 +40,11 @@ msgstr ""
 "                                </span>"
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid ""
 "<span class=\"fa fa-info-circle\">\n"
-"                                    indicate the column number in the Columns section. The first column is 0.\n"
+"                                    indicate the column number in the "
+"Columns section. The first column is 0.\n"
 "                                </span>"
 msgstr ""
 "<span class=\"fa fa-info-circle\">\n"
@@ -127,7 +131,7 @@ msgid "Central European (Latin-2 / ISO 8859-2)"
 msgstr "Środkowoeuropejskie (Latin-2 / ISO 8859-2)"
 
 #. module: account_statement_import_sheet_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_form
 msgid "Columns"
 msgstr "Kolumny"
 
@@ -279,8 +283,8 @@ msgstr "Jeśli wyciąg jest wielowalutowy: kolumna z walutą transakcji"
 #. module: account_statement_import_sheet_file
 #: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__original_currency_column
 msgid ""
-"In case statement provides original currency for transactions with automatic"
-" currency conversion, column to get original currency of transaction from"
+"In case statement provides original currency for transactions with automatic "
+"currency conversion, column to get original currency of transaction from"
 msgstr ""
 "Jeśli wyciąg podaje walutę pierwotną transakcji z automatycznym "
 "przewalutowaniem: kolumna z walutą pierwotną transakcji"
@@ -288,8 +292,8 @@ msgstr ""
 #. module: account_statement_import_sheet_file
 #: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__original_amount_column
 msgid ""
-"In case statement provides original currency for transactions with automatic"
-" currency conversion, column to get original transaction amount in original "
+"In case statement provides original currency for transactions with automatic "
+"currency conversion, column to get original transaction amount in original "
 "transaction currency from"
 msgstr ""
 "Jeśli wyciąg podaje walutę pierwotną transakcji z automatycznym "
@@ -298,9 +302,9 @@ msgstr ""
 #. module: account_statement_import_sheet_file
 #: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_inverse_sign
 msgid ""
-"In some cases such as in credit card statements the amounts are expressed in"
-" the inverse sign. By setting this flag during the upload the amounts will "
-"be inverted in sign."
+"In some cases such as in credit card statements the amounts are expressed in "
+"the inverse sign. By setting this flag during the upload the amounts will be "
+"inverted in sign."
 msgstr ""
 "W niektórych przypadkach, np. na wyciągach z kart kredytowych, kwoty mają "
 "odwrotny znak. Po zaznaczeniu tej opcji znak kwot zostanie odwrócony podczas "
@@ -526,8 +530,8 @@ msgstr "Użyj amount_column, jeśli ustawiono Typ kwoty = „Wartość prosta”
 #. odoo-python
 #: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_mapping.py:0
 msgid ""
-"Use amount_debit_column and amount_credit_column if you have set Amount type"
-" = 'Distinct Credit/debit Column'"
+"Use amount_debit_column and amount_credit_column if you have set Amount type "
+"= 'Distinct Credit/debit Column'"
 msgstr ""
 "Użyj amount_debit_column i amount_credit_column, jeśli ustawiono Typ kwoty = "
 "„Osobne kolumny uznań i obciążeń”"
