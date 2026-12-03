@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="plaid_account_select_line_list">
+        <field name="name">plaid.account.select.line.list</field>
+        <field name="model">plaid.account.select.line</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="name" />
+                <field name="mask" />
+                <field name="account_type" />
+                <field name="subtype" />
+                <button
+                    type="object"
+                    name="action_select"
+                    string="Select"
+                    class="btn btn-primary"
+                />
+            </list>
+        </field>
+    </record>
+</odoo>

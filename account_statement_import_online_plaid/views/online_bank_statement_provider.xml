@@ -32,6 +32,7 @@
                         required="service == 'plaid'"
                         string="Plaid Host"
                     />
+                    <field name="plaid_account_id" />
                 </group>
             </xpath>
             <xpath expr="//header" position="inside">
@@ -41,6 +42,13 @@
                     name="action_sync_with_plaid"
                     string="Sync with Plaid.com"
                     invisible="service != 'plaid'"
+                />
+                <button
+                    type="object"
+                    class="btn btn-secondary"
+                    name="action_select_plaid_account"
+                    string="Select Plaid Account"
+                    invisible="service != 'plaid' or not plaid_access_token"
                 />
             </xpath>
         </field>

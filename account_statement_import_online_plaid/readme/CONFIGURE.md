@@ -59,3 +59,15 @@ follows:
 
 Check also `account_bank_statement_import_online` configuration
 instructions for more information.
+
+## Account of the journal
+
+A link with Plaid covers every account picked in the Plaid window, so a
+bank linked with its checking account and its credit card answers with
+the transactions of both.
+
+Each provider keeps the *Plaid Account* its journal imports. It is set
+on its own when the link covers a single account. Otherwise click on
+**Select Plaid Account** on the provider and pick it from the list of
+accounts of the link. Left empty, the transactions of all the accounts
+are imported in the journal.
