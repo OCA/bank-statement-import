@@ -18,12 +18,22 @@ class TestOfxFile(BaseCommon):
         cls.abs_model = cls.env["account.bank.statement"]
         cls.absl_model = cls.env["account.bank.statement.line"]
         cur = cls.env.ref("base.USD")
+        company = cls.env.ref("base.main_company")
+        if not company.account_journal_suspense_account_id:
+            suspense_account = cls.env["account.account"].create(
+                {
+                    "name": "Suspense Account",
+                    "code": "999999",
+                    "account_type": "asset_current",
+                }
+            )
+            company.account_journal_suspense_account_id = suspense_account
         bank = cls.env["res.partner.bank"].create(
             {
                 "acc_number": "223456",
                 "acctid": "223456-X",
                 "partner_id": cls.env.ref("base.main_partner").id,
-                "company_id": cls.env.ref("base.main_company").id,
+                "company_id": company.id,
                 "bank_id": cls.env.ref("base.res_bank_1").id,
             }
         )
@@ -42,7 +52,7 @@ class TestOfxFile(BaseCommon):
             {
                 "acc_number": "FR7630001007942234567890185",
                 "partner_id": cls.env.ref("base.main_partner").id,
-                "company_id": cls.env.ref("base.main_company").id,
+                "company_id": company.id,
                 "bank_id": cls.env.ref("base.res_bank_1").id,
             }
         )
