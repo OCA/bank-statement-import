@@ -2,9 +2,13 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
+import logging
+
 from odoo import api, models
 
 from odoo.addons.base.models.res_bank import sanitize_account_number
+
+_logger = logging.getLogger(__name__)
 
 
 class AccountJournal(models.Model):
@@ -21,13 +25,26 @@ class AccountJournal(models.Model):
         speeddict = {"account_number": {}}
         partner_banks = self.env["res.partner.bank"].search_read(
             [("company_id", "in", (False, self.company_id.id))],
-            ["acc_number", "partner_id"],
+            ["sanitized_acc_number", "partner_id"],
         )
+        ambiguous = set()
         for partner_bank in partner_banks:
-            speeddict["account_number"][partner_bank["acc_number"]] = {
+            acc_number = partner_bank["sanitized_acc_number"]
+            if acc_number in speeddict["account_number"]:
+                # Shared by several partners: let the user pick the partner
+                ambiguous.add(acc_number)
+            speeddict["account_number"][acc_number] = {
                 "partner_id": partner_bank["partner_id"][0],
                 "partner_bank_id": partner_bank["id"],
             }
+        for acc_number in ambiguous:
+            del speeddict["account_number"][acc_number]
+        if ambiguous:
+            _logger.info(
+                "Account numbers shared by several partners, the partner of "
+                "their statement lines is not set: %s",
+                ", ".join(sorted(ambiguous)),
+            )
         return speeddict
 
     def _statement_line_import_update_hook(self, st_line_vals, speeddict):
