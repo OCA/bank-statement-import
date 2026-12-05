@@ -18,6 +18,6 @@
         ],
     },
     "external_dependencies": {
-        "python": ["plaid-python"],
+        "python": ["plaid-python<48"],
     },
 }
