@@ -5,7 +5,7 @@
         <field name="model">account.journal</field>
         <field name="inherit_id" ref="account.view_account_journal_form" />
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='bank_id']" position="after">
+            <xpath expr="//group[@name='bank_account_number']" position="inside">
                 <field
                     name="qif_date_format"
                     invisible="type != 'bank' or bank_statements_source != 'file_import_oca'"
