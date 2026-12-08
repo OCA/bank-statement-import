@@ -22,8 +22,11 @@ class AccountStatementImport(models.TransientModel):
             return False
         try:
             ofx = OfxParser.parse(io.BytesIO(data_file))
-        except Exception as e:
-            _logger.debug(e)
+        # Parsing exceptions can be very diverse: ValueError, UnicodeDecodeError, ...
+        # depending on the type of file being imported, and we really need to catch
+        # ALL exceptions here -> that's why we disable BLE001
+        except Exception as err:  # noqa: BLE001
+            _logger.debug(err)
             return False
         return ofx
 
