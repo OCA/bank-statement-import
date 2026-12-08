@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-bank-statement-import"
+version = "20.0.20261208.0"
+dependencies = [
+    "odoo-addon-account_statement_import_base==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
