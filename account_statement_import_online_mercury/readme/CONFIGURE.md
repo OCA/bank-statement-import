@@ -18,6 +18,6 @@
    first account on the key. If you have multiple accounts under one API key (e.g.
    checking and savings), set this field to pull from a specific account.
 5. Enable **Include Pending Transactions** if you want to see unposted transactions.
-   Note: pending transactions may be reversed or change amount before settlement.
+   Each pull re-checks them until Mercury posts them; see *Usage*.
 6. Set the **Synchronization Frequency** and save.
 7. Click **Pull Now** (or let the scheduled activity run) to import transactions.

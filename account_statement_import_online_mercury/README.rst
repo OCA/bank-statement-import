@@ -44,6 +44,8 @@ authentication. This module uses the following endpoints:
 - ``GET /accounts`` — list accounts (used for auto-detection)
 - ``GET /account/{id}/transactions`` — fetch transactions with date
   filtering and cursor-based pagination
+- ``GET /account/{id}/transaction/{transactionId}`` — re-check a
+  transaction that was imported while pending
 
 A **read-only API key** is sufficient for statement import. Read-only
 keys have no IP allowlist requirement. Write-access keys (needed for the
@@ -87,8 +89,8 @@ Configure Odoo
    multiple accounts under one API key (e.g. checking and savings), set
    this field to pull from a specific account.
 5. Enable **Include Pending Transactions** if you want to see unposted
-   transactions. Note: pending transactions may be reversed or change
-   amount before settlement.
+   transactions. Each pull re-checks them until Mercury posts them; see
+   *Usage*.
 6. Set the **Synchronization Frequency** and save.
 7. Click **Pull Now** (or let the scheduled activity run) to import
    transactions.
@@ -110,6 +112,31 @@ journal. Each line carries:
 
 Transactions are deduplicated by Mercury's transaction UUID, so pulling
 the same date range twice will not create duplicate statement lines.
+
+Only pending and sent transactions are imported; failed, cancelled,
+blocked and reversed ones are not.
+
+With **Include Pending Transactions** enabled, a pending transaction can
+still fail or post for a different amount. Every pull looks up each line
+imported while pending in the last 90 days and follows what Mercury did:
+
+- **Failed, cancelled or blocked** — the line is deleted, and its
+  statement too if it is left empty. A bounced check deposit is the
+  usual case. When the company keeps an audit trail, the journal entry
+  is cancelled instead of deleted.
+- **Sent** — the line is marked settled, and its amount corrected if
+  Mercury posted a different one. Date and label stay as imported.
+- **Reversed** — left for review.
+- **Any other status** — re-checked on the next pull.
+
+The declared balances of the changed statement and the later ones are
+re-chained so they stay valid, as far as they only mirror their lines.
+
+A line is left in place, with a message on its journal entry and on the
+provider, when it is reconciled in whole or in part, when its statement
+balance was entered by hand, or when Odoo refuses the change (a lock
+date, for instance). It is then no longer re-checked. A failed lookup is
+logged and retried on the next pull.
 
 Known issues / Roadmap
 ======================
