@@ -2,7 +2,7 @@
 # Copyright 2019-2020 Dataplug (https://dataplug.io)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 from random import randrange
 
 from dateutil.relativedelta import relativedelta
@@ -58,7 +58,10 @@ class OnlineBankStatementProviderDummy(models.Model):
                     "amount": amount,
                     "date": transaction_date,
                     "unique_import_id": str(
-                        int((date - datetime(1970, 1, 1)) / timedelta(seconds=1))
+                        int(
+                            (date - fields.Datetime.to_datetime("1970-01-01"))
+                            / timedelta(seconds=1)
+                        )
                     ),
                     "partner_name": "John Doe",
                     "account_number": "XX00 0000 0000 0000",

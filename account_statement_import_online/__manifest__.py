@@ -6,7 +6,7 @@
 
 {
     "name": "Online Bank Statements",
-    "version": "19.0.1.0.6",
+    "version": "20.0.1.0.0",
     "author": "CorporateHub, Odoo Community Association (OCA)",
     "maintainers": ["alexey-pelykh"],
     "website": "https://github.com/OCA/bank-statement-import",
@@ -18,8 +18,7 @@
     ],
     "data": [
         "data/account_statement_import_online.xml",
-        "security/ir.model.access.csv",
-        "security/online_bank_statement_provider.xml",
+        "security/ir.access.csv",
         "wizards/online_bank_statement_pull_debug.xml",
         "wizards/online_bank_statement_pull_wizard.xml",
         "views/actions.xml",

@@ -27,8 +27,8 @@ class AccountJournal(models.Model):
         copy=False,
     )
 
-    def __get_bank_statements_available_sources(self):
-        result = super().__get_bank_statements_available_sources()
+    def _get_bank_statements_available_sources(self):
+        result = super()._get_bank_statements_available_sources()
         result.append(("online", self.env._("Online (OCA)")))
         return result
 
@@ -96,7 +96,7 @@ class AccountJournal(models.Model):
     def action_open_online_bank_statement_provider(self):
         return {
             "type": "ir.actions.act_window",
-            "name": "Statement Provider",
+            "name": self.env._("Statement Provider"),
             "view_mode": "form",
             "res_model": "online.bank.statement.provider",
             "res_id": self.online_bank_statement_provider_id.id,

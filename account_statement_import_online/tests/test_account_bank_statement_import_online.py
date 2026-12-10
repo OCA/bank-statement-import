@@ -5,7 +5,7 @@
 # Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import logging
-from datetime import date, datetime
+from datetime import date
 from unittest import mock
 from urllib.error import HTTPError
 
@@ -18,6 +18,7 @@ from odoo.tests import common, freeze_time
 from odoo.tools import mute_logger
 
 _logger = logging.getLogger(__name__)
+
 
 mock_obtain_statement_data = (
     "odoo.addons.account_statement_import_online.tests."
@@ -177,8 +178,10 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.provider.write(
             {
                 "interval_type": "days",
-                "next_run": datetime(2021, 8, 13),
-                "last_successful_run": datetime(2021, 8, 10, 12),
+                "next_run": fields.Datetime.to_datetime("2021-08-13"),
+                "last_successful_run": fields.Datetime.to_datetime(
+                    "2021-08-10 12:00:00"
+                ),
             }
         )
         with (
@@ -197,16 +200,22 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
             )
         self.assertEqual(mock_data.call_count, 2)
         self._getExpectedStatements(1)
-        self.assertEqual(self.provider.last_successful_run, datetime(2021, 8, 11))
-        self.assertEqual(self.provider.next_run, datetime(2021, 8, 14))
+        self.assertEqual(
+            self.provider.last_successful_run, fields.Datetime.to_datetime("2021-08-11")
+        )
+        self.assertEqual(
+            self.provider.next_run, fields.Datetime.to_datetime("2021-08-14")
+        )
 
     def test_pull_scheduled_failed_first_period(self):
         """A failure in the first period keeps the last successful run"""
         self.provider.write(
             {
                 "interval_type": "days",
-                "next_run": datetime(2021, 8, 13),
-                "last_successful_run": datetime(2021, 8, 10, 12),
+                "next_run": fields.Datetime.to_datetime("2021-08-13"),
+                "last_successful_run": fields.Datetime.to_datetime(
+                    "2021-08-10 12:00:00"
+                ),
             }
         )
         with mute_logger(
@@ -217,8 +226,13 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
                 self.provider.last_successful_run, self.provider.next_run
             )
         self._getExpectedStatements(0)
-        self.assertEqual(self.provider.last_successful_run, datetime(2021, 8, 10, 12))
-        self.assertEqual(self.provider.next_run, datetime(2021, 8, 14))
+        self.assertEqual(
+            self.provider.last_successful_run,
+            fields.Datetime.to_datetime("2021-08-10 12:00:00"),
+        )
+        self.assertEqual(
+            self.provider.next_run, fields.Datetime.to_datetime("2021-08-14")
+        )
 
     def test_pull_crash(self):
         self.provider.statement_creation_mode = "weekly"
@@ -284,17 +298,17 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.provider.statement_creation_mode = "monthly"
         provider_context = {
             "step": {"hours": 24},
-            "override_date_since": datetime(2020, 1, 1),
+            "override_date_since": fields.Datetime.to_datetime("2020-01-01"),
             "amount": 1.0,
             "balance_start": 0,
         }
         # Should create statement for first 30 days of january.
         self.provider.with_context(
             **provider_context,
-            override_date_until=datetime(2020, 1, 31),
+            override_date_until=fields.Datetime.to_datetime("2020-01-31"),
         )._pull(
-            datetime(2020, 1, 1),
-            datetime(2020, 1, 31),
+            fields.Datetime.to_datetime("2020-01-01"),
+            fields.Datetime.to_datetime("2020-01-31"),
         )
         statements = self._getExpectedStatements(1)
         self.assertEqual(statements[0].balance_start, 0.0)
@@ -303,10 +317,10 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         # and add one line to statement for january.
         self.provider.with_context(
             **provider_context,
-            override_date_until=datetime(2020, 2, 15),
+            override_date_until=fields.Datetime.to_datetime("2020-02-15"),
         )._pull(
-            datetime(2020, 1, 1),
-            datetime(2020, 2, 29),
+            fields.Datetime.to_datetime("2020-01-01"),
+            fields.Datetime.to_datetime("2020-02-29"),
         )
         statements = self._getExpectedStatements(2)
         self.assertEqual(statements[0].balance_start, 0.0)
@@ -316,10 +330,10 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         # Getting data for rest of februari should not create new statement.
         self.provider.with_context(
             **provider_context,
-            override_date_until=datetime(2020, 2, 29),
+            override_date_until=fields.Datetime.to_datetime("2020-02-29"),
         )._pull(
-            datetime(2020, 1, 1),
-            datetime(2020, 2, 29),
+            fields.Datetime.to_datetime("2020-01-01"),
+            fields.Datetime.to_datetime("2020-02-29"),
         )
         statements = self._getExpectedStatements(2)
         self.assertEqual(statements[0].balance_start, 0.0)
@@ -331,12 +345,12 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.provider.tz = "UTC"
         self.provider.with_context(
             step={"hours": 1},
-            override_date_since=datetime(2020, 4, 17, 22, 0),
-            override_date_until=datetime(2020, 4, 18, 2, 0),
+            override_date_since=fields.Datetime.to_datetime("2020-04-17 22:00:00"),
+            override_date_until=fields.Datetime.to_datetime("2020-04-18 02:00:00"),
             tz="UTC",
         )._pull(
-            datetime(2020, 4, 17, 22, 0),
-            datetime(2020, 4, 18, 2, 0),
+            fields.Datetime.to_datetime("2020-04-17 22:00:00"),
+            fields.Datetime.to_datetime("2020-04-18 02:00:00"),
         )
         statements = self._getExpectedStatements(2)
         lines = statements.mapped("line_ids").sorted(key=lambda r: r.id)
@@ -355,12 +369,12 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.provider.tz = "Etc/GMT-2"
         self.provider.with_context(
             step={"hours": 1},
-            override_date_since=datetime(2020, 4, 17, 22, 0),
-            override_date_until=datetime(2020, 4, 18, 2, 0),
+            override_date_since=fields.Datetime.to_datetime("2020-04-17 22:00:00"),
+            override_date_until=fields.Datetime.to_datetime("2020-04-18 02:00:00"),
             tz="UTC",
         )._pull(
-            datetime(2020, 4, 17, 22, 0),
-            datetime(2020, 4, 18, 2, 0),
+            fields.Datetime.to_datetime("2020-04-17 22:00:00"),
+            fields.Datetime.to_datetime("2020-04-18 02:00:00"),
         )
         # The whole pull is the 18th for the provider: a single statement
         statements = self._getExpectedStatements(1)
@@ -379,24 +393,31 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         with mock.patch(mock_obtain_statement_data, return_value=([], {})) as obtain:
             # 1st of October 00:00 until the 2nd of October 00:00 in Berlin
             self.provider._pull(
-                datetime(2026, 9, 30, 22, 0),
-                datetime(2026, 10, 1, 22, 0),
+                fields.Datetime.to_datetime("2026-09-30 22:00:00"),
+                fields.Datetime.to_datetime("2026-10-01 22:00:00"),
             )
         obtain.assert_called_once_with(
-            datetime(2026, 9, 30, 22, 0), datetime(2026, 10, 1, 22, 0)
+            fields.Datetime.to_datetime("2026-09-30 22:00:00"),
+            fields.Datetime.to_datetime("2026-10-01 22:00:00"),
         )
         self.provider.statement_creation_mode = "monthly"
         with mock.patch(mock_obtain_statement_data, return_value=([], {})) as obtain:
             self.provider._pull(
-                datetime(2026, 10, 15, 12, 0),
-                datetime(2026, 11, 15, 12, 0),
+                fields.Datetime.to_datetime("2026-10-15 12:00:00"),
+                fields.Datetime.to_datetime("2026-11-15 12:00:00"),
             )
         # Berlin switches from CEST (UTC+2) to CET (UTC+1) on the 25th of October
         self.assertEqual(
             [call.args for call in obtain.call_args_list],
             [
-                (datetime(2026, 9, 30, 22, 0), datetime(2026, 10, 31, 23, 0)),
-                (datetime(2026, 10, 31, 23, 0), datetime(2026, 11, 30, 23, 0)),
+                (
+                    fields.Datetime.to_datetime("2026-09-30 22:00:00"),
+                    fields.Datetime.to_datetime("2026-10-31 23:00:00"),
+                ),
+                (
+                    fields.Datetime.to_datetime("2026-10-31 23:00:00"),
+                    fields.Datetime.to_datetime("2026-11-30 23:00:00"),
+                ),
             ],
         )
 
@@ -404,11 +425,11 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.provider.tz = "Europe/Berlin"
         self.provider.with_context(
             step={"hours": 1},
-            override_date_since=datetime(2026, 9, 30, 22, 30),
-            override_date_until=datetime(2026, 9, 30, 23, 30),
+            override_date_since=fields.Datetime.to_datetime("2026-09-30 22:30:00"),
+            override_date_until=fields.Datetime.to_datetime("2026-09-30 23:30:00"),
         )._pull(
-            datetime(2026, 9, 30, 22, 0),
-            datetime(2026, 10, 1, 22, 0),
+            fields.Datetime.to_datetime("2026-09-30 22:00:00"),
+            fields.Datetime.to_datetime("2026-10-01 22:00:00"),
         )
         statement = self._getExpectedStatements(1)
         self.assertEqual(statement.name, "BANK/2026-10-01")
@@ -426,11 +447,11 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.provider.with_context(
             step={"hours": 1},
             tz="Etc/GMT-2",
-            override_date_since=datetime(2020, 4, 18, 0, 0),
-            override_date_until=datetime(2020, 4, 18, 4, 0),
+            override_date_since=fields.Datetime.to_datetime("2020-04-18 00:00:00"),
+            override_date_until=fields.Datetime.to_datetime("2020-04-18 04:00:00"),
         )._pull(
-            datetime(2020, 4, 17, 22, 0),
-            datetime(2020, 4, 18, 2, 0),
+            fields.Datetime.to_datetime("2020-04-17 22:00:00"),
+            fields.Datetime.to_datetime("2020-04-18 02:00:00"),
         )
         statements = self._getExpectedStatements(2)
         lines = statements.mapped("line_ids").sorted(key=lambda r: r.id)
@@ -442,8 +463,8 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
 
     def test_timestamp_date_only_date(self):
         self.provider.with_context(step={"hours": 1}, timestamp_mode="date")._pull(
-            datetime(2020, 4, 18, 0, 0),
-            datetime(2020, 4, 18, 4, 0),
+            fields.Datetime.to_datetime("2020-04-18 00:00:00"),
+            fields.Datetime.to_datetime("2020-04-18 04:00:00"),
         )
         statements = self._getExpectedStatements(1)
         lines = statements.line_ids
@@ -454,12 +475,12 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
     def test_timestamp_date_only_str(self):
         self.provider.with_context(
             step={"hours": 1},
-            override_date_since=datetime(2020, 4, 18, 0, 0),
-            override_date_until=datetime(2020, 4, 18, 4, 0),
+            override_date_since=fields.Datetime.to_datetime("2020-04-18 00:00:00"),
+            override_date_until=fields.Datetime.to_datetime("2020-04-18 04:00:00"),
             timestamp_mode="str",
         )._pull(
-            datetime(2020, 4, 18, 0, 0),
-            datetime(2020, 4, 18, 4, 0),
+            fields.Datetime.to_datetime("2020-04-18 00:00:00"),
+            fields.Datetime.to_datetime("2020-04-18 04:00:00"),
         )
         statements = self._getExpectedStatements(1)
         lines = statements.line_ids
@@ -509,7 +530,10 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
                 ([], {}),  # August 9th, doesn't have statement
                 self._get_statement_line_data(date(2021, 8, 13)),
             ]
-            self.provider._pull(datetime(2021, 8, 10), datetime(2021, 8, 14))
+            self.provider._pull(
+                fields.Datetime.to_datetime("2021-08-10"),
+                fields.Datetime.to_datetime("2021-08-14"),
+            )
         statements = self._getExpectedStatements(2)
         self.assertEqual(statements[0].balance_start, 0)
         self.assertEqual(statements[0].balance_end, 100)
@@ -521,8 +545,8 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
     def test_dont_create_statement(self):
         self.provider.statement_creation_mode = "monthly"
         self.provider.create_statement = False
-        date_since = datetime(2024, 12, 1)
-        date_until = datetime(2024, 12, 31, 23, 59, 59)
+        date_since = fields.Datetime.to_datetime("2024-12-01")
+        date_until = fields.Datetime.to_datetime("2024-12-31 23:59:59")
         self.provider.with_context(step={"days": 1})._pull(date_since, date_until)
         self._getExpectedStatements(0)
         self._getExpectedLines(31)
