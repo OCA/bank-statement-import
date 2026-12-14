@@ -6,155 +6,184 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__account_id
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__bankid
+#, fuzzy
 msgid "Bankid"
-msgstr ""
+msgstr "Bankid"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__create_uid
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__create_date
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__display_name
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__id
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_statement_import_online_ofx
 #: model_terms:ir.ui.view,arch_db:account_statement_import_online_ofx.online_bank_statement_provider_form
+#, fuzzy
 msgid "Import OFX Institutions"
-msgstr ""
+msgstr "Importar institucións OFX"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__institution_id
+#, fuzzy
 msgid "Institution"
-msgstr ""
+msgstr "Institución"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_online_bank_statement_pull_wizard__is_ofx_provider
+#, fuzzy
 msgid "Is Ofx Provider"
-msgstr ""
+msgstr "É provedor de OFX"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution____last_update
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__write_uid
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__write_date
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__nickname
+#, fuzzy
 msgid "Nickname"
-msgstr ""
+msgstr "Alcume"
 
 #. module: account_statement_import_online_ofx
 #. odoo-python
 #: code:addons/account_statement_import_online_ofx/models/online_bank_statement_provider_ofx.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "OFX Data is not available"
-msgstr ""
+msgstr "Os datos OFX non están dispoñibles"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model,name:account_statement_import_online_ofx.model_ofx_institution
+#, fuzzy
 msgid "OFX Institution"
-msgstr ""
+msgstr "Institución OFX"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model,name:account_statement_import_online_ofx.model_ofx_institution_line
+#, fuzzy
 msgid "OFX Institution Line"
-msgstr ""
+msgstr "Liña de institución OFX"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_online_bank_statement_pull_wizard__ofx_institution_ids
 #: model_terms:ir.ui.view,arch_db:account_statement_import_online_ofx.online_bank_statement_provider_form
+#, fuzzy
 msgid "OFX Institutions"
-msgstr ""
+msgstr "Institucións OFX"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_online_bank_statement_provider__ofx_institution_line_ids
+#, fuzzy
 msgid "Ofx Institution Line"
-msgstr ""
+msgstr "Liña de institución OFX"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution__ofxhome_id
+#, fuzzy
 msgid "Ofxhome"
-msgstr ""
+msgstr "Ofxhome"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model,name:account_statement_import_online_ofx.model_online_bank_statement_provider
+#, fuzzy
 msgid "Online Bank Statement Provider"
-msgstr ""
+msgstr "Provedor de extractos bancarios en liña"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model,name:account_statement_import_online_ofx.model_online_bank_statement_pull_wizard
+#, fuzzy
 msgid "Online Bank Statement Pull Wizard"
-msgstr ""
+msgstr "Asistente para extraer extractos bancarios en liña"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__password
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "Contrasinal"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__provider_id
+#, fuzzy
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 #. module: account_statement_import_online_ofx
 #. odoo-python
 #: code:addons/account_statement_import_online_ofx/models/online_bank_statement_provider_ofx.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The following problem occurred during import.\n"
 "\n"
 " %s"
 msgstr ""
+"Produciuse o seguinte problema durante a importación.\n"
+"\n"
+" %s"
 
 #. module: account_statement_import_online_ofx
 #: model:ir.model.fields,field_description:account_statement_import_online_ofx.field_ofx_institution_line__username
+#, fuzzy
 msgid "Username"
-msgstr ""
+msgstr "Nome de usuario"
