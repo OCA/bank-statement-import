@@ -72,6 +72,31 @@ class TestAccountStatementImportFile(common.TransactionCase):
                 "1111111111", self.eur_currency
             )
 
+        company = self.env.company
+        currency = company.currency_id
+        other_company = self.env["res.company"].create(
+            {"name": "Test Statement Company", "currency_id": currency.id}
+        )
+        account_number = self.bank_account.acc_number
+        other_journal = (
+            self.env["account.journal"]
+            .with_company(other_company)
+            .create(
+                {
+                    "name": "Test journal in second company",
+                    "code": "TST-2",
+                    "type": "bank",
+                    "bank_acc_number": account_number,
+                    "sequence": self.journal_1.sequence + 1,
+                }
+            )
+        )
+        wizard = import_wizard.with_context(
+            allowed_company_ids=[company.id, other_company.id],
+            journal_id=other_journal.id,
+        )
+        self.assertEqual(wizard._match_journal(account_number, currency), other_journal)
+
         # ERROR: The bank account with number '%(account_number)s' exists in Odoo
         # but it is not set on any bank journal. You should
         # set it on the related bank journal. If the related

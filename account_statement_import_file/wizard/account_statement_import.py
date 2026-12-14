@@ -222,9 +222,15 @@ class AccountStatementImport(models.TransientModel):
             journal = journal_obj.browse(self.env.context.get("journal_id"))
         else:
             sanitized_account_number = sanitize_account_number(account_number)
+            ctx_journal_id = self.env.context.get("journal_id")
+            company_domain = []
+            if ctx_journal_id:
+                journal_company = journal_obj.browse(ctx_journal_id).company_id
+                company_domain = [("company_id", "=", journal_company.id)]
 
             journal = journal_obj.search(
                 [
+                    *company_domain,
                     ("type", "=", "bank"),
                     (
                         "bank_account_id.sanitized_acc_number",
@@ -234,7 +240,6 @@ class AccountStatementImport(models.TransientModel):
                 ],
                 limit=1,
             )
-            ctx_journal_id = self.env.context.get("journal_id")
             if journal and ctx_journal_id and journal.id != ctx_journal_id:
                 ctx_journal = journal_obj.browse(ctx_journal_id)
                 raise UserError(
