@@ -12,7 +12,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import fields, models
 from odoo.exceptions import UserError
 
-from odoo.addons.base.models.res_bank import sanitize_account_number
+from odoo.addons.base.models.res_partner_bank import sanitize_account_number
 
 _logger = logging.getLogger(__name__)
 
@@ -28,14 +28,14 @@ class PontoInterface(models.AbstractModel):
         url = PONTO_ENDPOINT + "/oauth2/token"
         if not (username and password):
             raise UserError(self.env._("Please fill login and key."))
-        login = ":".join([username, password])
+        login = f"{username}:{password}"
         login = base64.b64encode(login.encode("UTF-8")).decode("UTF-8")
         login_headers = {
             "Content-Type": "application/x-www-form-urlencoded",
             "Accept": "application/json",
             "Authorization": f"Basic {login}",
         }
-        _logger.debug(self.env._("POST request on %(url)s"), dict(url=url))
+        _logger.debug(self.env._("POST request on %(url)s"), {"url": url})
         response = requests.post(
             url,
             params={"grant_type": "client_credentials"},
@@ -71,7 +71,7 @@ class PontoInterface(models.AbstractModel):
     def _set_access_account(self, access_data, account_number):
         """Set ponto account for bank account in access_data."""
         url = PONTO_ENDPOINT + "/accounts"
-        _logger.debug(self.env._("GET request on %(url)s"), dict(url=url))
+        _logger.debug(self.env._("GET request on %(url)s"), {"url": url})
         response = requests.get(
             url,
             params={"limit": 100},
@@ -139,7 +139,7 @@ class PontoInterface(models.AbstractModel):
         if not transactions:
             _logger.debug(
                 self.env._("No transactions where found in data %(data)s"),
-                dict(data=data),
+                {"data": data},
             )
         else:
             _logger.debug(
@@ -155,11 +155,11 @@ class PontoInterface(models.AbstractModel):
             self.env._(
                 "GET request to %(url)s with headers %(headers)s and params %(params)s"
             ),
-            dict(
-                url=url,
-                headers=headers,
-                params=params,
-            ),
+            {
+                "url": url,
+                "headers": headers,
+                "params": params,
+            },
         )
         response = requests.get(
             url,
@@ -173,7 +173,7 @@ class PontoInterface(models.AbstractModel):
         """Get response data for GET or POST request."""
         _logger.debug(
             self.env._("HTTP answer code %(response_code)s from Ponto"),
-            dict(response_code=response.status_code),
+            {"response_code": response.status_code},
         )
         if response.status_code not in (200, 201):
             raise UserError(

@@ -197,14 +197,3 @@ msgstr "Auszug enthält Transaktionen: %s"
 #: model:ir.model.fields.selection,name:account_statement_import_online_ponto.selection__online_bank_statement_provider__ponto_date_field__value_date
 msgid "Value Date"
 msgstr "Wertstellungsdatum"
-
-#~ msgid "Login"
-#~ msgstr "Anmeldung"
-
-#~ msgid ""
-#~ "Ponto : wrong configuration, account %(account)s not found in %(data)s"
-#~ msgstr ""
-#~ "Ponto: falsche Konfiguration, Konto %(account)s nicht gefunden in %(data)s"
-
-#~ msgid "Secret Key"
-#~ msgstr "Geheimer Schlüssel"

@@ -200,15 +200,3 @@ msgstr "El extracto contiene transacciones: %s"
 #: model:ir.model.fields.selection,name:account_statement_import_online_ponto.selection__online_bank_statement_provider__ponto_date_field__value_date
 msgid "Value Date"
 msgstr "Fecha Valor"
-
-#~ msgid "Login"
-#~ msgstr "Inicio de sesión"
-
-#~ msgid ""
-#~ "Ponto : wrong configuration, account %(account)s not found in %(data)s"
-#~ msgstr ""
-#~ "Ponto : configuración errónea, cuenta %(account)s no encontrada en %"
-#~ "(data)s"
-
-#~ msgid "Secret Key"
-#~ msgstr "Clave Secreta"

@@ -198,12 +198,3 @@ msgstr "Afschrift bevat transacties: %s"
 #: model:ir.model.fields.selection,name:account_statement_import_online_ponto.selection__online_bank_statement_provider__ponto_date_field__value_date
 msgid "Value Date"
 msgstr "Datum waarde"
-
-#~ msgid "Login"
-#~ msgstr "Inlog"
-
-#~ msgid ""
-#~ "Ponto : wrong configuration, account %(account)s not found in %(data)s"
-#~ msgstr ""
-#~ "Ponto : verkeerde configuratie, rekening %(account)s niet gevonden in %"
-#~ "(data)s"

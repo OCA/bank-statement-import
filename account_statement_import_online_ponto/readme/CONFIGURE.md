@@ -1,8 +1,8 @@
 To configure online bank statements provider:
 
-1.  Go to *Invoicing \> Configuration \> Bank Accounts*
+1.  Go to *Invoicing \> Configuration \> Journals*
 2.  Open bank account to configure and edit it
-3.  Set *Bank Feeds* to *Online*
+3.  Set *Bank Feeds* to *Online (OCA)*
 4.  Select *MyPonto.com* as online bank statements provider in *Online
     Bank Statements (OCA)* section
 5.  Save the bank account
@@ -24,9 +24,9 @@ To obtain *Client ID* and *Client Secret*:
 1.  Open [MyPonto.com](https://myponto.com/).
 2.  If you are in test environment, enable "Sandbox" mode.
 3.  Add "Custom integration" to obtain *Client ID* and *Client Secret* credentials.
-4.  Add an account to the custom integration. You can select test accounts if you are 
-    in sandbox mode. 
-5.  The reference of this account should be the same as the *Account Number* of the 
+4.  Add an account to the custom integration. You can select test accounts if you are
+    in sandbox mode.
+5.  The reference of this account should be the same as the *Account Number* of the
     bank journal in Odoo.
 
 Check also `account_bank_statement_import_online` configuration

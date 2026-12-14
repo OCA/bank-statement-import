@@ -6,8 +6,7 @@ import logging
 import re
 from datetime import datetime, timedelta
 from operator import itemgetter
-
-import pytz
+from zoneinfo import ZoneInfo
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -73,11 +72,11 @@ class OnlineBankStatementProvider(models.Model):
                     "Ponto obtain statement data for journal %(journal)s"
                     " from %(date_since)s to %(date_until)s"
                 ),
-                dict(
-                    journal=self.journal_id.name,
-                    date_since=date_since,
-                    date_until=date_until,
-                ),
+                {
+                    "journal": self.journal_id.name,
+                    "date_since": date_since,
+                    "date_until": date_until,
+                },
             )
         else:
             _logger.debug(
@@ -230,6 +229,6 @@ class OnlineBankStatementProvider(models.Model):
         """Dates in Ponto are expressed in UTC, so we need to convert them
         to supplied tz for proper classification.
         """
-        dt = datetime.strptime(datetime_str, "%Y-%m-%dT%H:%M:%S.%fZ")
-        dt = dt.replace(tzinfo=pytz.utc).astimezone(pytz.timezone(self.tz or "utc"))
+        dt = datetime.strptime(datetime_str, "%Y-%m-%dT%H:%M:%S.%f%z")
+        dt = dt.astimezone(ZoneInfo(self.tz or "UTC"))
         return dt.replace(tzinfo=None)

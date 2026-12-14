@@ -2,12 +2,13 @@
 # Copyright 2022 Therp BV <https://therp.nl>.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import logging
-from datetime import datetime
 from unittest import mock
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import common
+from odoo.tests import tagged
+
+from odoo.addons.base.tests.common import BaseCommon
 
 _logger = logging.getLogger(__name__)
 
@@ -175,89 +176,97 @@ EARLY_TRANSACTIONS = [
 transaction_amounts = [5.48, 5.83, 6.08, 8.95]
 
 
-class TestAccountStatementImportOnlinePonto(common.TransactionCase):
-    post_install = True
+@tagged("post_install", "-at_install")
+class TestAccountStatementImportOnlinePonto(BaseCommon):
+    _test_user_groups = None
 
-    def setUp(self):
-        super().setUp()
-
-        self.now = fields.Datetime.now()
-        self.currency_eur = self.env.ref("base.EUR")
-        self.currency_usd = self.env.ref("base.USD")
-        self.AccountJournal = self.env["account.journal"]
-        self.ResPartnerBank = self.env["res.partner.bank"]
-        self.OnlineBankStatementProvider = self.env["online.bank.statement.provider"]
-        self.AccountBankStatement = self.env["account.bank.statement"]
-        self.AccountBankStatementLine = self.env["account.bank.statement.line"]
-        self.AccountStatementPull = self.env["online.bank.statement.pull.wizard"]
-
-        self.currency_eur.write({"active": True})
-
-        self.bank_account = self.ResPartnerBank.create(
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.now = fields.Datetime.now()
+        cls.currency_eur = cls.env.ref("base.EUR")
+        cls.currency_usd = cls.env.ref("base.USD")
+        cls.AccountJournal = cls.env["account.journal"]
+        cls.ResPartnerBank = cls.env["res.partner.bank"]
+        cls.OnlineBankStatementProvider = cls.env["online.bank.statement.provider"]
+        cls.AccountBankStatement = cls.env["account.bank.statement"]
+        cls.AccountBankStatementLine = cls.env["account.bank.statement.line"]
+        cls.AccountStatementPull = cls.env["online.bank.statement.pull.wizard"]
+        cls.currency_eur.write({"active": True})
+        cls.bank_account = cls.ResPartnerBank.create(
             {
-                "acc_number": "FR0214508000302245362775K46",
-                "partner_id": self.env.user.company_id.partner_id.id,
+                "account_number": "FR0214508000302245362775K46",
+                "partner_id": cls.env.user.company_id.partner_id.id,
             }
         )
-        self.journal = self.AccountJournal.create(
+        cls.journal = cls.AccountJournal.create(
             {
                 "name": "Bank",
                 "type": "bank",
                 "code": "BANK",
-                "currency_id": self.currency_eur.id,
+                "currency_id": cls.currency_eur.id,
                 "bank_statements_source": "online",
-                "bank_account_id": self.bank_account.id,
+                "bank_account_id": cls.bank_account.id,
             }
         )
-        self.provider = self.OnlineBankStatementProvider.create(
+        cls.provider = cls.OnlineBankStatementProvider.create(
             {
                 "name": "Ponto Provider",
                 "service": "ponto",
-                "journal_id": self.journal.id,
+                "journal_id": cls.journal.id,
                 # To get all the moves in a month at once
                 "statement_creation_mode": "monthly",
                 "tz": "UTC",
             }
         )
-
-        self.mock_login = lambda: mock.patch(
-            _interface_class + "._login",
-            return_value={
-                "username": "test_user",
-                "password": "very_secret",
-                "access_token": "abcd1234",
-                "token_expiration": datetime(2099, 12, 31, 23, 59, 59),
-            },
+        cls.mock_login = staticmethod(
+            lambda: mock.patch(
+                _interface_class + "._login",
+                return_value={
+                    "username": "test_user",
+                    "password": "very_secret",
+                    "access_token": "abcd1234",
+                    "token_expiration": fields.Datetime.to_datetime(
+                        "2099-12-31 23:59:59"
+                    ),
+                },
+            )
         )
-        self.mock_set_access_account = lambda: mock.patch(
-            _interface_class + "._set_access_account",
-            return_value=None,
+        cls.mock_set_access_account = staticmethod(
+            lambda: mock.patch(
+                _interface_class + "._set_access_account",
+                return_value=None,
+            )
         )
         # return list of transactions on first call, empty list on second call.
-        self.mock_get_transactions = lambda: mock.patch(
-            _interface_class + "._get_transactions",
-            side_effect=[
-                FOUR_TRANSACTIONS,
-                EMPTY_TRANSACTIONS,
-            ],
+        cls.mock_get_transactions = staticmethod(
+            lambda: mock.patch(
+                _interface_class + "._get_transactions",
+                side_effect=[
+                    FOUR_TRANSACTIONS,
+                    EMPTY_TRANSACTIONS,
+                ],
+            )
         )
         # return two times list of transactions, empty list on third call.
-        self.mock_get_transactions_multi = lambda: mock.patch(
-            _interface_class + "._get_transactions",
-            side_effect=[
-                FOUR_TRANSACTIONS,
-                EARLY_TRANSACTIONS,
-                EMPTY_TRANSACTIONS,
-            ],
+        cls.mock_get_transactions_multi = staticmethod(
+            lambda: mock.patch(
+                _interface_class + "._get_transactions",
+                side_effect=[
+                    FOUR_TRANSACTIONS,
+                    EARLY_TRANSACTIONS,
+                    EMPTY_TRANSACTIONS,
+                ],
+            )
         )
 
     def test_balance_start(self):
         """Test wether end balance of last statement, taken as start balance of new."""
-        statement_date = datetime(2019, 11, 1)
+        statement_date = fields.Datetime.to_datetime("2019-11-01")
         data = self._get_statement_line_data(statement_date)
         self.provider.statement_creation_mode = "daily"
         self.provider._create_or_update_statement(
-            data, statement_date, datetime(2019, 11, 2)
+            data, statement_date, fields.Datetime.to_datetime("2019-11-02")
         )
         with (
             self.mock_login(),
@@ -265,8 +274,8 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
             self.mock_get_transactions(),
         ):  # noqa: B950
             vals = {
-                "date_since": datetime(2019, 11, 4),
-                "date_until": datetime(2019, 11, 5),
+                "date_since": fields.Datetime.to_datetime("2019-11-04"),
+                "date_until": fields.Datetime.to_datetime("2019-11-05"),
             }
             wizard = self.AccountStatementPull.with_context(
                 active_model=self.provider._name,
@@ -316,7 +325,8 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
             self.provider.ponto_date_field = "execution_date"
             # Expect statements for october and november.
             statements = self._get_statements_from_wizard(
-                expected_statement_count=2, date_since=datetime(2019, 9, 25)
+                expected_statement_count=2,
+                date_since=fields.Datetime.to_datetime("2019-09-25"),
             )
             self._check_line_count(statements[0].line_ids, expected_count=1)  # october
             self._check_line_count(statements[1].line_ids, expected_count=2)  # november
@@ -335,8 +345,8 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
         ):  # noqa: B950
             # Scheduled should get all transaction, ignoring date_until.
             self.provider.ponto_last_identifier = False
-            date_since = datetime(2019, 11, 3)
-            date_until = datetime(2019, 11, 18)
+            date_since = fields.Datetime.to_datetime("2019-11-03")
+            date_until = fields.Datetime.to_datetime("2019-11-18")
             self.provider.with_context(scheduled=True)._pull(date_since, date_until)
             statements = self._get_statements_from_journal(expected_count=2)
             self._check_line_count(statements[0].line_ids, expected_count=3)
@@ -355,8 +365,8 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
         ):  # noqa: B950
             # Scheduled should get all transactions after last identifier.
             self.provider.ponto_last_identifier = "9ac50483-16dc-4a82-aa60-df56077405cd"
-            date_since = datetime(2019, 11, 3)
-            date_until = datetime(2019, 11, 18)
+            date_since = fields.Datetime.to_datetime("2019-11-03")
+            date_until = fields.Datetime.to_datetime("2019-11-18")
             self.provider.with_context(scheduled=True)._pull(date_since, date_until)
             # First two transactions for statement 0 should have been ignored.
             statements = self._get_statements_from_journal(expected_count=2)
@@ -370,10 +380,12 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
 
     def _get_statements_from_wizard(self, expected_statement_count=1, date_since=None):
         """Run wizard to pull data and return statement."""
-        date_since = date_since if date_since else datetime(2019, 11, 3)
+        date_since = (
+            date_since if date_since else fields.Datetime.to_datetime("2019-11-03")
+        )
         vals = {
             "date_since": date_since,
-            "date_until": datetime(2019, 11, 18),
+            "date_until": fields.Datetime.to_datetime("2019-11-18"),
         }
         wizard = self.AccountStatementPull.with_context(
             active_model=self.provider._name,
@@ -436,11 +448,11 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
 
     def test_wizard_action_debug(self):
         """Debug data is returned properly."""
-        statement_date = datetime(2019, 11, 1)
+        statement_date = fields.Datetime.to_datetime("2019-11-01")
         data = self._get_statement_line_data(statement_date)
         self.provider.statement_creation_mode = "daily"
         self.provider._create_or_update_statement(
-            data, statement_date, datetime(2019, 11, 2)
+            data, statement_date, fields.Datetime.to_datetime("2019-11-02")
         )
         with (
             self.mock_login(),
@@ -448,8 +460,8 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
             self.mock_get_transactions(),
         ):  # noqa: B950
             vals = {
-                "date_since": datetime(2019, 11, 4),
-                "date_until": datetime(2019, 11, 5),
+                "date_since": fields.Datetime.to_datetime("2019-11-04"),
+                "date_until": fields.Datetime.to_datetime("2019-11-05"),
             }
             wizard = self.AccountStatementPull.with_context(
                 active_model=self.provider._name,
@@ -463,4 +475,7 @@ class TestAccountStatementImportOnlinePonto(common.TransactionCase):
         """Test that UserError is raised if journal has no bank account."""
         self.journal.bank_account_id = False
         with self.assertRaises(UserError), self.mock_login():
-            self.provider._pull(datetime(2019, 11, 3), datetime(2019, 11, 18))
+            self.provider._pull(
+                fields.Datetime.to_datetime("2019-11-03"),
+                fields.Datetime.to_datetime("2019-11-18"),
+            )
