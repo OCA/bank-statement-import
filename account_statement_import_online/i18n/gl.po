@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:35+0000\n"
+"PO-Revision-Date: 2026-12-14 16:22+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_statement_import_online
 #. odoo-python
@@ -104,14 +104,17 @@ msgstr "Configuración"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__create_statement
+#, fuzzy
 msgid "Create Statement"
-msgstr ""
+msgstr "Crear extracto"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__create_statement
+#, fuzzy
 msgid ""
 "Create statements for the downloaded transactions automatically or not."
 msgstr ""
+"Crear extractos para as transaccións descargadas automaticamente ou non."
 
 #. module: account_statement_import_online
 #: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__create_uid
@@ -134,8 +137,9 @@ msgstr "Divisa"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__statement_creation_mode__daily
+#, fuzzy
 msgid "Day"
-msgstr ""
+msgstr "Día"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__interval_type__days
@@ -296,8 +300,9 @@ msgstr "Minuto(s)"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__statement_creation_mode__monthly
+#, fuzzy
 msgid "Month"
-msgstr ""
+msgstr "Mes"
 
 #. module: account_statement_import_online
 #. odoo-python
@@ -544,8 +549,9 @@ msgstr "A"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__statement_creation_mode
+#, fuzzy
 msgid "Transactions interval to obtain"
-msgstr ""
+msgstr "Intervalo de transaccións para obter"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__update_schedule
@@ -569,8 +575,9 @@ msgstr "Historial da comunicación no sitio web"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__statement_creation_mode__weekly
+#, fuzzy
 msgid "Week"
-msgstr ""
+msgstr "Semana"
 
 #. module: account_statement_import_online
 #: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__interval_type__weeks
