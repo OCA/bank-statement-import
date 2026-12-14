@@ -5,6 +5,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 import logging
+from copy import deepcopy
 from datetime import datetime
 from decimal import Decimal
 from html import escape
@@ -191,42 +192,86 @@ class OnlineBankStatementProvider(models.Model):
                 )[0][1],
             }
 
+    def _split_statements_data(
+        self,
+        statements_data,
+        statement_date_since,
+        statement_date_until,
+    ):
+        """Yield the full data, start and exclusive end for each statement period.
+
+        Statement creation filters lines and adjusts balances in place, so only
+        the last period can safely reuse the original data.
+        """
+        statement_date_step = self._get_statement_date_step()
+        period_date_since = statement_date_since
+        while period_date_since < statement_date_until:
+            period_date_until = period_date_since + statement_date_step
+            yield (
+                deepcopy(statements_data)
+                if period_date_until < statement_date_until
+                else statements_data,
+                period_date_since,
+                period_date_until,
+            )
+            period_date_since = period_date_until
+
+    def _fetch_statements_data(self, date_since, date_until, one_fetch=False):
+        """Yield provider data, start and exclusive end for each fetch.
+
+        Fetch one statement period at a time unless one_fetch is enabled,
+        in which case a single fetch covers all requested periods in full.
+        """
+        self.ensure_one()
+        statement_date_since = self._get_statement_date_since(date_since)
+        statement_date_step = self._get_statement_date_step()
+        while statement_date_since < date_until:
+            if one_fetch:
+                statement_date_until = (
+                    self._get_statement_date_since(date_until) + statement_date_step
+                )
+            else:
+                statement_date_until = statement_date_since + statement_date_step
+            try:
+                data = self._obtain_statement_data(
+                    statement_date_since, statement_date_until
+                )
+            except BaseException as exception:
+                if not self.env.context.get("scheduled"):
+                    raise
+                self._log_provider_exception(
+                    exception, statement_date_since, statement_date_until
+                )
+                break  # Continue with next provider.
+            yield data, statement_date_since, statement_date_until
+            statement_date_since = statement_date_until
+
     def _pull(self, date_since, date_until, one_fetch=False):
         """Pull data for all providers within requested period."""
         is_scheduled = self.env.context.get("scheduled")
         debug = self.env.context.get("account_statement_online_import_debug")
         debug_data = []
         for provider in self:
-            statement_date_since = provider._get_statement_date_since(date_since)
-            if one_fetch:
-                statement_date_since = date_since
-            while statement_date_since < date_until:
-                # Note that statement_date_until is exclusive, while date_until is
-                # inclusive. So if we have daily statements date_until might
-                # be 2020-01-31, while statement_date_until is 2020-02-01.
-                statement_date_until = (
-                    statement_date_since + provider._get_statement_date_step()
-                )
-                if one_fetch:
-                    statement_date_until = date_until
-                try:
-                    data = provider._obtain_statement_data(
-                        statement_date_since, statement_date_until
-                    )
-                except BaseException as exception:
-                    if not is_scheduled:
-                        raise
-                    provider._log_provider_exception(
-                        exception, statement_date_since, statement_date_until
-                    )
-                    break  # Continue with next provider.
+            for (
+                data,
+                statement_date_since,
+                statement_date_until,
+            ) in provider._fetch_statements_data(
+                date_since, date_until, one_fetch=one_fetch
+            ):
                 if debug:
-                    debug_data += data
+                    debug_data += data or {}
                 else:
-                    provider._create_or_update_statement(
+                    for (
+                        split_data,
+                        split_date_since,
+                        split_date_until,
+                    ) in provider._split_statements_data(
                         data, statement_date_since, statement_date_until
-                    )
-                statement_date_since = statement_date_until
+                    ):
+                        provider._create_or_update_statement(
+                            split_data, split_date_since, split_date_until
+                        )
             if is_scheduled:
                 provider._schedule_next_run()
         return debug_data
