@@ -1,0 +1,1167 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online_paypal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "ACH funding for funds recovery from account balance"
+msgstr "Financiación ACH para a recuperación de fondos do saldo da conta"
+
+#. module: account_statement_import_online_paypal
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_paypal.online_bank_statement_provider_form
+#, fuzzy
+msgid "API base"
+msgstr "Base da API"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "ATM withdrawal"
+msgstr "Retirada en caixeiro automático"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Account hold for ACH deposit"
+msgstr "Retención na conta para depósito ACH"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Account hold for open authorization"
+msgstr "Retención na conta para autorización aberta"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Account receivable for shipping"
+msgstr "Contas a cobrar por envíos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Auto-sweep from account"
+msgstr "Varrido automático desde a conta"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "AutoSweep"
+msgstr "Varrido automático"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "BML credit, transfer from BML"
+msgstr "Crédito BML, transferencia desde BML"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "BML withdrawal, transfer to BML"
+msgstr "Retirada de BML, transferencia a BML"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Balance manager account bonus"
+msgstr "Bono da conta do xestor de saldo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Bill pay transaction"
+msgstr "Transacción de pagamento de facturas"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Blocked payments"
+msgstr "Pagamentos bloqueados"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Bonus for first ACH use"
+msgstr "Bonificación polo primeiro uso de ACH"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Buyer credit payment"
+msgstr "Pagamento a crédito do comprador"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Buyer credit payment withdrawal, transfer to BML"
+msgstr "Retirada do pagamento a crédito do comprador, transferencia a BML"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Cancellation of hold for dispute resolution"
+msgstr "Cancelación da retención para a resolución de disputas"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Charge-off adjustment"
+msgstr "Axuste da liquidación"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Chargeback"
+msgstr "Contracargo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Chargeback cancellation"
+msgstr "Cancelación do contracargo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Chargeback processing fee"
+msgstr "Taxa de tramitación de contracargos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Chargeback re-presentment rejection"
+msgstr "Rexeitamento da nova presentación dun contracargo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Chargeback reversal"
+msgstr "Anulación do contracargo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Check withdrawal"
+msgstr "Retirada de cheques"
+
+#. module: account_statement_import_online_paypal
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_paypal.online_bank_statement_provider_form
+#, fuzzy
+msgid "Client ID"
+msgstr "ID de cliente"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Coupon redemption"
+msgstr "Troco de cupóns"
+
+#. module: account_statement_import_online_paypal
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_paypal.online_bank_statement_provider_form
+#, fuzzy
+msgid "Credentials"
+msgstr "Credenciais"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Credit card cash back bonus"
+msgstr "Bonificación pola devolución de efectivo con tarxeta de crédito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Credit card deposit for negative PayPal account balance"
+msgstr ""
+"Depósito con tarxeta de crédito para un saldo negativo da conta de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Credit card security charge refund"
+msgstr "Reembolso dos gastos de seguridade da tarxeta de crédito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Currency conversion required to cover negative balance"
+msgstr "Conversión de moedas necesaria para cubrir o saldo negativo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Debit card cash back bonus"
+msgstr "Bonificación por devolución en efectivo con tarxeta de débito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Deferred disbursement, funds collected for disbursement"
+msgstr "Desembolso diferido, fondos recadados para o desembolso"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Delayed disbursement, funds disbursed"
+msgstr "Atraso no desembolso, fondos desembolsados"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Direct payment API"
+msgstr "API de pago directo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Display only transaction"
+msgstr "Visualizar só transacción"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Donation payment"
+msgstr "Pagamento da doazón"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Electronic funds transfer (EFT)"
+msgstr "Transferencia electrónica de fondos (TEF)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Failed to acquire token using Client ID and Secret!"
+msgstr "Non se puido adquirir o token co ID de cliente e o segredo!"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid ""
+"Failed to resolve transaction %(first_transaction_id)s "
+"(%(first_transaction_date)s)"
+msgstr ""
+"Non se puido resolver a transacción %(first_transaction_id)s (%"
+"(first_transaction_date)s)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid ""
+"Failed to resolve transaction %(last_transaction_id)s "
+"(%(last_transaction_date)s)"
+msgstr ""
+"Non se puido resolver a transacción %(last_transaction_id)s (%"
+"(last_transaction_date)s)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Fee for %s"
+msgstr "Comisión para %s"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Fee refund"
+msgstr "Reembolso da comisión"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Fee reversal"
+msgstr "Anulación da comisión"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Foreign bank withdrawal fee"
+msgstr "Comisión por retirada de fondos en bancos estranxeiros"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Funds available"
+msgstr "Fondos dispoñibles"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Funds not yet available"
+msgstr "Fondos aínda non dispoñibles"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Funds payable: PayPal-provided funds that must be paid back"
+msgstr "Fondos a pagar: fondos proporcionados por PayPal que deben devolverse"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Funds receivable: PayPal-provided funds that are being paid back"
+msgstr ""
+"Fondos a cobrar: fondos proporcionados por PayPal que se están devolvendo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General PayPal debit card transaction"
+msgstr "Transacción xeral con tarxeta de débito de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General PayPal-to-PayPal payment"
+msgstr "Pagamento xeral de PayPal a PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General account adjustment"
+msgstr "Axuste xeral de conta"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General adjustment without business-related event"
+msgstr "Axuste xeral sen evento empresarial relacionado"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General authorization"
+msgstr "Autorización xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General bonus"
+msgstr "Bonificación xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General buyer credit payment"
+msgstr "Pagamento xeral do crédito ao comprador"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General credit card deposit"
+msgstr "Depósito xeral con tarxeta de crédito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General credit card withdrawal"
+msgstr "Retirada xeral de tarxetas de crédito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General currency conversion"
+msgstr "Conversión xeral de moedas"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General dividend"
+msgstr "Dividendo xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General funding of PayPal account"
+msgstr "Financiamento xeral da conta PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General hold"
+msgstr "Retención xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General hold release"
+msgstr "Liberación xeral da retención"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General incentive or certificate redemption"
+msgstr "Incentivo xeral ou troco de certificados"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General intra-account transfer"
+msgstr "Transferencia xeral intracuenta"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General non-payment fee"
+msgstr "Comisión xeral por falta de pagamento"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General reversal"
+msgstr "Reversión xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General temporary hold"
+msgstr "Retención temporal xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General withdrawal from PayPal account"
+msgstr "Retirada xeral da conta PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "General withdrawal to non-bank institution"
+msgstr "Retirada xeral a unha institución non bancaria"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Generic instrument-funded payment"
+msgstr "Pagamento financiado con instrumentos xenéricos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Generic instrument/Open Wallet reversals (buyer side)"
+msgstr "Instrumento xenérico/Reversións de carteira aberta (lado comprador)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Generic instrument/Open Wallet reversals (seller side)"
+msgstr "Instrumento xenérico/Reversións de carteira aberta (lado vendedor)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Generic instrument/Open Wallet transaction"
+msgstr "Instrumento xenérico/transacción de carteira aberta"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Gift certificate expiration fee"
+msgstr "Taxa de caducidade do cheque agasallo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Gift certificate payment, purchase of gift certificate"
+msgstr "Pagamento do cheque agasallo, compra do cheque agasallo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Gift certificate purchase"
+msgstr "Compra de cheques agasallo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Gift certificate redemption"
+msgstr "Troco de cheques agasallo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Hidden virtual PayPal debit card transaction"
+msgstr "Transacción virtual oculta con tarxeta de débito PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Hold for dispute investigation"
+msgstr "Retención para investigación de disputas"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Incentive adjustment"
+msgstr "Axuste de incentivos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Instant payment review (IPR) reversal"
+msgstr "Anulación da revisión instantánea do pagamento (IPR)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "International credit card withdrawal"
+msgstr "Retirada internacional de tarxetas de crédito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Invalid JSON response from PayPal API."
+msgstr "Resposta JSON non válida da API de PayPal."
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Invalid token type!"
+msgstr "Tipo de token non válido!"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Invoice %s"
+msgstr "Factura %s"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "MAM reversal"
+msgstr "reversión de MAM"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Mass payment batch fee"
+msgstr "Tarifa por lotes de pagamento masivo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "MassPay payment"
+msgstr "Pagamento masivo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "MassPay refund transaction"
+msgstr "Transacción de reembolso MassPay"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "MassPay reversal transaction"
+msgstr "Transacción de reversión MassPay"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Merchant referral account bonus"
+msgstr "Bonificación pola conta de referencia do comerciante"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Mobile payment, made through a mobile phone"
+msgstr "Pagamento por móbil, realizado a través dun teléfono móbil"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "No authentication specified!"
+msgstr "Non se especificou a autenticación!"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Non-reference credit payment"
+msgstr "Pagamento de créditos non referenciados"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Offers used as funding source"
+msgstr "Ofertas utilizadas como fonte de financiamento"
+
+#. module: account_statement_import_online_paypal
+#: model:ir.model,name:account_statement_import_online_paypal.model_online_bank_statement_provider
+#, fuzzy
+msgid "Online Bank Statement Provider"
+msgstr "Provedor de extractos bancarios en liña"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Other"
+msgstr "Outro"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Partner fee"
+msgstr "Cota de socio"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal App features are configured incorrectly!"
+msgstr "As funcións da aplicación de PayPal están configuradas incorrectamente!"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal Checkout APIs"
+msgstr "API de pagamento de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal Here payment"
+msgstr "Pagamento con PayPal Here"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid ""
+"PayPal allows retrieving transactions only up to 3 years in the past. Please"
+" import older transactions manually. See "
+"https://www.paypal.com/us/smarthelp/article/why-can't-i-access-transaction-"
+"history-greater-than-3-years-ts2241"
+msgstr ""
+"PayPal permite recuperar transaccións só ata hai 3 anos. Importe as "
+"transaccións anteriores manualmente. Consulte https://www.paypal.com/us/"
+"smarthelp/article/why-can't-i-access-transaction-history-greater-than-3-"
+"years-ts2241"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal balance manager funding of PayPal account"
+msgstr "Financiación da conta de PayPal polo xestor de saldo de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal buyer credit payment funding"
+msgstr "Financiación do pagamento con crédito de comprador de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal buyer warranty bonus"
+msgstr "Bonificación da garantía de comprador de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal debit authorization"
+msgstr "Autorización de débito de PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal debit card cash advance"
+msgstr "Anticipo de efectivo con tarxeta de débito PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "PayPal debit card withdrawal to ATM"
+msgstr "Retirada de tarxeta de débito de PayPal en caixeiro automático"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid ""
+"PayPal protection bonus, payout for PayPal buyer protection, payout for full"
+" protection with PayPal buyer credit."
+msgstr ""
+"Bonificación por protección de PayPal, pagamento por protección de comprador "
+"de PayPal, pagamento por protección total con crédito de comprador de PayPal."
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment fee"
+msgstr "Comisión de pagamento"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment hold"
+msgstr "Retención do pagamento"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment hold release"
+msgstr "Liberación da retención do pagamento"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment refund, initiated by merchant"
+msgstr "Reembolso do pagamento, iniciado polo comerciante"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment reversal, initiated by PayPal"
+msgstr "Anulación do pagamento, iniciada por PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment review hold"
+msgstr "Retención de revisión de pagamentos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Payment review release"
+msgstr "Liberación da revisión do pagamento"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Points incentive redemption"
+msgstr "Troco de incentivos por puntos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Postage payment to carrier"
+msgstr "Pagamento de porte ao transportista"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Pre-approved payment (BillUser API)"
+msgstr "Pagamento preaprobado (BillUser API)"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reauthorization"
+msgstr "Reautorización"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Rebate or cash back reversal"
+msgstr "Anulación de reembolsos ou devolucións"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Rebate payments"
+msgstr "Pagamentos de reembolsos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Receivables financing - Applicable only in Brazil"
+msgstr "Financiamento de créditos - Aplicable só no Brasil"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reimbursement of chargeback"
+msgstr "Reembolso de contracargo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reserve hold"
+msgstr "Retención de reservas"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reserve release"
+msgstr "Liberación da reserva"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reversal of ACH deposit"
+msgstr "Anulación de depósito ACH"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reversal of ACH withdrawal transaction"
+msgstr "Anulación dunha transacción de retirada ACH"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reversal of debit card transaction"
+msgstr "Anulación de transacción con tarxeta de débito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reversal of general account hold"
+msgstr "Anulación da retención da conta xeral"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Reversal of points usage"
+msgstr "Anulación da utilización de puntos"
+
+#. module: account_statement_import_online_paypal
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_paypal.online_bank_statement_provider_form
+#, fuzzy
+msgid "Secret"
+msgstr "Segredo"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Settlement consolidation"
+msgstr "Consolidación da liquidación"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Store-to-store transfers"
+msgstr "Transferencias de tenda a tenda"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Subscription payment"
+msgstr "Pagamento da subscrición"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Tax hold"
+msgstr "Retención de impostos"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Tax withholding to IRS"
+msgstr "Retención de impostos a Facenda"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Temporary hold on available balance"
+msgstr "Retención temporal do saldo dispoñible"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Third-party auction payment"
+msgstr "Pagamento de poxas por terceiros"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Third-party payout"
+msgstr "Pagamento a terceiros"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Third-party recoupment"
+msgstr "Recuperación por terceiros"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Transaction fee for %s"
+msgstr "Taxa de transacción para %s"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Transfer of funds from payable"
+msgstr "Transferencia de fondos de contas a pagar"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Transfer to and from a credit-card-funded restricted balance"
+msgstr ""
+"Transferencia cara a e desde un saldo restrinxido financiado con tarxeta de "
+"crédito"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Transfer to external GL entity"
+msgstr "Transferencia a entidade GL externa"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Unknown authentication specified!"
+msgstr "Autenticación descoñecida especificada!"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Unknown error"
+msgstr "Erro descoñecido"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "User-initiated currency conversion"
+msgstr "Conversión de moedas iniciada polo usuario"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Virtual PayPal debit card transaction"
+msgstr "Transacción virtual con tarxeta de débito PayPal"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Virtual terminal payment"
+msgstr "Pagamento mediante terminal virtual"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Void of authorization"
+msgstr "Nulidade da autorización"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Warranty fee for warranty purchase"
+msgstr "Taxa de garantía pola compra da garantía"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Website payments standard payment"
+msgstr "Pagamento estándar de pagamentos do sitio web"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Website payments. Pro account monthly fee"
+msgstr "Pagamentos do sitio web. Cota mensual da conta Pro"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "Withdrawal to Hyperwallet"
+msgstr "Retirada de fondos a Hyperwallet"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid ""
+"Withdrawals initiated by user manually. Not related to automated scheduled "
+"withdrawals"
+msgstr ""
+"Retiradas iniciadas manualmente polo usuario. Non relacionado con retiradas "
+"programadas automatizadas"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "WorldLink check withdrawal fee"
+msgstr "Comisión por retirada de cheques de WorldLink"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "WorldLink withdrawal"
+msgstr "Retirada de WorldLink"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "eBay auction payment"
+msgstr "Pagamento de poxas en eBay"
+
+#. module: account_statement_import_online_paypal
+#. odoo-python
+#: code:addons/account_statement_import_online_paypal/models/online_bank_statement_provider_paypal.py:0
+#, fuzzy
+msgid "eBay loyalty incentive"
+msgstr "Incentivo á fidelidade en eBay"

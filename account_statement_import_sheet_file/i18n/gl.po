@@ -1,0 +1,741 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_sheet_file
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+msgid "%(code)s: %(filename)s"
+msgstr ""
+
+#. module: account_statement_import_sheet_file
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#, fuzzy
+msgid ""
+"<span class=\"fa fa-info-circle\">\n"
+"                                    Add the column names or column number (when the file has no header). You can concatenate multiple columns in the file into the same field, indicating the column names or numbers separated by comma.\n"
+"                                </span>"
+msgstr ""
+"<span class=\"fa fa-info-circle\"> Engada os nomes de columna ou o número de "
+"columna (cando o ficheiro non ten cabeceira). Pode concatenar varias "
+"columnas do ficheiro no mesmo campo, indicando os nomes ou números de "
+"columna separados por coma. </span>"
+
+#. module: account_statement_import_sheet_file
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#, fuzzy
+msgid ""
+"<span class=\"fa fa-info-circle\">\n"
+"                                    indicate the column number in the Columns section. The first column is 0.\n"
+"                                </span>"
+msgstr ""
+"<span class=\"fa fa-info-circle\"> indique o número de columna na sección "
+"Columnas. A primeira columna é 0. </span>"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__amount_type__absolute_value
+#, fuzzy
+msgid "Absolute value"
+msgstr "Valor absoluto"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#, fuzzy
+msgid "Account: %s; "
+msgstr "Conta: %s; "
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__skip_empty_lines
+#, fuzzy
+msgid "Allows to skip empty lines"
+msgstr "Permite omitir liñas baleiras"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_column
+#, fuzzy
+msgid "Amount column"
+msgstr "Columna Importe"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_type
+#, fuzzy
+msgid "Amount type"
+msgstr "Tipo de importe"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import.py:0
+#, fuzzy
+msgid "Bad file/mapping: "
+msgstr "Ficheiro/asignación defectuosa: "
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__balance_column
+#, fuzzy
+msgid "Balance Column"
+msgstr "Columna de saldo"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__balance_column
+#, fuzzy
+msgid "Balance after transaction in journal's currency"
+msgstr "Saldo despois da transacción na moeda do diario"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__iso-8859-4
+#, fuzzy
+msgid "Baltic (Latin-4 / ISO 8859-4)"
+msgstr "Báltico (Latin-4 / ISO 8859-4)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__bank_account_column
+#, fuzzy
+msgid "Bank Account Column"
+msgstr "Columna de conta bancaria"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__bank_name_column
+#, fuzzy
+msgid "Bank Name Column"
+msgstr "Columna de nome do banco"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model,name:account_statement_import_sheet_file.model_account_statement_import_sheet_mapping
+#, fuzzy
+msgid "Bank Statement Import Sheet Mapping"
+msgstr "Asignación de follas de importación de extractos bancarios"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model,name:account_statement_import_sheet_file.model_account_statement_import_sheet_parser
+#, fuzzy
+msgid "Bank Statement Import Sheet Parser"
+msgstr "Analizador de follas de importación de extractos bancarios"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#, fuzzy
+msgid "Bank: %s; "
+msgstr "Banco: %s; "
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__iso-8859-2
+#, fuzzy
+msgid "Central European (Latin-2 / ISO 8859-2)"
+msgstr "Centroeuropeo (Latin-2 / ISO 8859-2)"
+
+#. module: account_statement_import_sheet_file
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_sheet_mapping_tree
+#, fuzzy
+msgid "Columns"
+msgstr "Columnas"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__offset_column
+#, fuzzy
+msgid "Columns to ignore before starting to parse"
+msgstr "Columnas que ignorar antes de comezar a analizar"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__create_uid
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__create_date
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__credit_value
+#, fuzzy
+msgid "Credit Value"
+msgstr "Valor de crédito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_credit_column
+#, fuzzy
+msgid "Credit amount column"
+msgstr "Columna de crédito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_credit_column
+#, fuzzy
+msgid "Credit amount of transaction in journal's currency"
+msgstr "Total de crédito da transacción na moeda do diario"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__currency_column
+#, fuzzy
+msgid "Currency Column"
+msgstr "Columna de moeda"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__koi8_r
+#, fuzzy
+msgid "Cyrillic (KOI8-R)"
+msgstr "Cirílico (KOI8-R)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__koi8_u
+#, fuzzy
+msgid "Cyrillic (KOI8-U)"
+msgstr "Cirílico (KOI8-U)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__windows-1251
+#, fuzzy
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cirílico (Windows-1251)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__debit_value
+#, fuzzy
+msgid "Debit Value"
+msgstr "Valor de débito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_debit_column
+#, fuzzy
+msgid "Debit amount column"
+msgstr "Columna de débito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_debit_column
+#, fuzzy
+msgid "Debit amount of transaction in journal's currency"
+msgstr "Importe de débito da transacción na moeda do diario"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__debit_credit_column
+#, fuzzy
+msgid "Debit/credit column"
+msgstr "Columna de débito/crédito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__float_decimal_sep
+#, fuzzy
+msgid "Decimals Separator"
+msgstr "Separador de decimais"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_journal__default_sheet_mapping_id
+#, fuzzy
+msgid "Default Sheet Mapping"
+msgstr "Asignación predeterminada da folla"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__delimiter
+#, fuzzy
+msgid "Delimiter"
+msgstr "Delimitador"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__description_column
+#, fuzzy
+msgid "Description Column"
+msgstr "Columna de descrición"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__display_name
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__amount_type__distinct_credit_debit
+#, fuzzy
+msgid "Distinct Credit/debit Column"
+msgstr "Columna distinta de crédito/débito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__file_encoding
+#, fuzzy
+msgid "Encoding"
+msgstr "Codificación"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#, fuzzy
+msgid "Failed to parse file"
+msgstr "Non se puido analizar o ficheiro"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__no_header
+#, fuzzy
+msgid "File does not contain header line"
+msgstr "O ficheiro non contén unha liña de cabeceira"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__footer_lines_skip_count
+#, fuzzy
+msgid "Footer lines skip count"
+msgstr "Reconto de liñas omitidas no pé de páxina"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__header_lines_skip_count
+#, fuzzy
+msgid "Header lines skip count"
+msgstr "Reconto de liñas de cabeceira omitidas"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__id
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model,name:account_statement_import_sheet_file.model_account_statement_import
+#, fuzzy
+msgid "Import Bank Statement Files"
+msgstr "Importar ficheiros de extractos bancarios"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__currency_column
+#, fuzzy
+msgid ""
+"In case statement is multi-currency, column to get currency of transaction "
+"from"
+msgstr ""
+"No caso de que o extracto sexa en varias moedas, columna para obter a moeda "
+"da transacción de"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__original_currency_column
+#, fuzzy
+msgid ""
+"In case statement provides original currency for transactions with automatic"
+" currency conversion, column to get original currency of transaction from"
+msgstr ""
+"No caso de que o extracto proporcione a moeda orixinal para transaccións con "
+"conversión automática de moeda, columna para obter a moeda orixinal da "
+"transacción"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__original_amount_column
+#, fuzzy
+msgid ""
+"In case statement provides original currency for transactions with automatic"
+" currency conversion, column to get original transaction amount in original "
+"transaction currency from"
+msgstr ""
+"No caso de que o extracto proporcione a moeda orixinal para transaccións con "
+"conversión automática de moeda, columna para obter o importe da transacción "
+"orixinal na moeda da transacción orixinal de"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_inverse_sign
+#, fuzzy
+msgid ""
+"In some cases such as in credit card statements the amounts are expressed in"
+" the inverse sign. By setting this flag during the upload the amounts will "
+"be inverted in sign."
+msgstr ""
+"Nalgúns casos, como nos extractos de tarxetas de crédito, os importes "
+"exprésanse co signo invertido. Ao activar este indicador durante a carga, os "
+"importes terán o signo invertido."
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_inverse_sign
+#, fuzzy
+msgid "Inverse sign of amount"
+msgstr "Signo inverso do importe"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__shift_jis
+#, fuzzy
+msgid "Japanese (Shift JIS)"
+msgstr "Japonés (Shift JIS)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model,name:account_statement_import_sheet_file.model_account_journal
+#, fuzzy
+msgid "Journal"
+msgstr "Diario"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__write_uid
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__write_date
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_parser__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__n/a
+msgid "N/A"
+msgstr ""
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__name
+#, fuzzy
+msgid "Name"
+msgstr "Nome"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__notes_column
+#, fuzzy
+msgid "Notes Column"
+msgstr "Columna de Notas"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__offset_column
+#, fuzzy
+msgid "Offset Column"
+msgstr "Columna de desprazamento"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_mapping.py:0
+#, fuzzy
+msgid "Offsets cannot be negative"
+msgstr "Os desprazamentos non poden ser negativos"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__original_amount_column
+#, fuzzy
+msgid "Original Amount Column"
+msgstr "Columna de importe orixinal"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__original_currency_column
+#, fuzzy
+msgid "Original Currency Column"
+msgstr "Columna de moeda orixinal"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__partner_name_column
+#, fuzzy
+msgid "Partner Name Column"
+msgstr "Columna de contacto"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__bank_name_column
+#, fuzzy
+msgid "Partner's bank"
+msgstr "Banco do contacto"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__bank_account_column
+#, fuzzy
+msgid "Partner's bank account"
+msgstr "Número de conta do contacto"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__reference_column
+#, fuzzy
+msgid "Reference Column"
+msgstr "Columna de referencia"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__footer_lines_skip_count
+#, fuzzy
+msgid ""
+"Set the Footer lines number.Used in some csv/xlsx file that integrate meta "
+"data inlast lines."
+msgstr ""
+"Estableza o número de liñas do pé de páxina. Utilízase nalgúns ficheiros csv/"
+"xlsx que integran metadatos nas últimas liñas."
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__header_lines_skip_count
+#, fuzzy
+msgid "Set the Header lines number."
+msgstr "Estableza o número de liñas de Cabeceira."
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import__sheet_mapping_id
+#, fuzzy
+msgid "Sheet mapping"
+msgstr "Folla de mapeo"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__amount_type__simple_value
+#, fuzzy
+msgid "Simple value"
+msgstr "Valor simple"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_type
+#, fuzzy
+msgid ""
+"Simple value: use igned amount in amount column\n"
+"Absolute Value: use a same column for debit and credit\n"
+"(absolute value + indicate sign)\n"
+"Distinct Credit/debit Column: use a distinct column for debit and credit"
+msgstr ""
+"Valor simple: usar o importe con signo na columna de importe\n"
+"Valor absoluto: usar a mesma columna para débito e crédito (valor absoluto + "
+"indicar signo)\n"
+"Columna débito/crédito distinta: usar unha columna distinta para débito e "
+"crédito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__skip_empty_lines
+#, fuzzy
+msgid "Skip Empty Lines"
+msgstr "Omitir liñas baleiras"
+
+#. module: account_statement_import_sheet_file
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.view_account_journal_form_n43
+#, fuzzy
+msgid "Statement Import Map"
+msgstr "Mapeo de importación de extracto"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.actions.act_window,name:account_statement_import_sheet_file.action_statement_import_sheet_report_mappings
+#: model:ir.ui.menu,name:account_statement_import_sheet_file.menu_statement_import_sheet_mapping
+#, fuzzy
+msgid "Statement Sheet Mappings"
+msgstr "Mapeos de importación de extractos"
+
+#. module: account_statement_import_sheet_file
+#: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_form
+#, fuzzy
+msgid "TXT/CSV/XLSX mapping:"
+msgstr "Mapeos TXT/CSV/XLSX:"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__quotechar
+#, fuzzy
+msgid "Text qualifier"
+msgstr "Calificador de texto"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__float_thousands_sep
+#, fuzzy
+msgid "Thousands Separator"
+msgstr "Separador de miles"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__timestamp_column
+#, fuzzy
+msgid "Timestamp Column"
+msgstr "Columna de marca de tempo"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__timestamp_format
+#, fuzzy
+msgid "Timestamp Format"
+msgstr "Formato de marca de tempo"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__big5
+#, fuzzy
+msgid "Traditional Chinese (big5)"
+msgstr "Chinés tradicional (big5)"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_parser.py:0
+#, fuzzy
+msgid "Transaction ID: %s; "
+msgstr "ID de transacción: %s; "
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__utf-16
+#, fuzzy
+msgid "UTF-16"
+msgstr "UTF-16"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__utf-16-sig
+#, fuzzy
+msgid "UTF-16 (with BOM)"
+msgstr "UTF-16 (con BOM)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__utf-8
+#, fuzzy
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__utf-8-sig
+#, fuzzy
+msgid "UTF-8 (with BOM)"
+msgstr "UTF-8 (con BOM)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__gb18030
+#, fuzzy
+msgid "Unified Chinese (gb18030)"
+msgstr "Chinés unificado (gb18030)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__transaction_id_column
+#, fuzzy
+msgid "Unique transaction ID column"
+msgstr "Columna de ID único de transacción"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_mapping.py:0
+#, fuzzy
+msgid "Use amount_column if you have set Amount type = 'Single value'"
+msgstr "Use amount_column se estableceu o tipo de importe = 'Single value'"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_mapping.py:0
+#, fuzzy
+msgid ""
+"Use amount_debit_column and amount_credit_column if you have set Amount type"
+" = 'Distinct Credit/debit Column'"
+msgstr ""
+"Use amount_debit_column e amount_credit_column se estableceu o tipo de "
+"importe = 'Distinct Credit/debit Column'"
+
+#. module: account_statement_import_sheet_file
+#. odoo-python
+#: code:addons/account_statement_import_sheet_file/models/account_statement_import_sheet_mapping.py:0
+#, fuzzy
+msgid "Use debit_credit_column if you have set Amount type = 'Absolute value'"
+msgstr ""
+"Use debit_credit_column se estableceu o tipo de importe = 'Absolute value'"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__debit_credit_column
+#, fuzzy
+msgid ""
+"Used if amount type is \"Absolute value\"\n"
+"Some statement formats use absolute amount value and indicate sign\n"
+"of the transaction by specifying if it was a debit or a credit one"
+msgstr ""
+"Utilízase se o tipo de importe é \"Valor absoluto\".\n"
+"Algúns formatos de extracto utilizan o valor de importe absoluto e indican o "
+"signo\n"
+"da transacción especificando se foi de débito ou de crédito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__amount_column
+#, fuzzy
+msgid ""
+"Used if amount type is \"Simple value\" or \"Absolute value\"\n"
+"Amount of transaction in journal's currency\n"
+"Some statement formats use credit/debit columns"
+msgstr ""
+"Utilízase se o tipo de importe é \"Valor simple\" ou \"Valor absoluto\".\n"
+"Importe da transacción na moeda do diario\n"
+"Algúns formatos de extracto utilizan columnas de crédito/débito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__credit_value
+#, fuzzy
+msgid "Value of debit/credit column that indicates if it's a credit"
+msgstr "Valor da columna de débito/crédito que indica se é un crédito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__debit_value
+#, fuzzy
+msgid "Value of debit/credit column that indicates if it's a debit"
+msgstr "Valor da columna de débito/crédito que indica se é un débito"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__iso-8859-1
+#, fuzzy
+msgid "Western (Latin-1 / ISO 8859-1)"
+msgstr "Occidental (Latín-1 / ISO 8859-1)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__file_encoding__windows-1252
+#, fuzzy
+msgid "Western (Windows-1252)"
+msgstr "Occidental (Windows-1252)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__float_decimal_sep
+#, fuzzy
+msgid ""
+"When the separator is 'none', the value will be shifted according to the "
+"currency decimals. For example, 12345 will be converted to 123.45"
+msgstr ""
+"Cando o separador é 'ningún', o valor desprazarase segundo os decimais da "
+"moeda. Por exemplo, 12345 converterase en 123.45"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields,help:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__no_header
+#, fuzzy
+msgid ""
+"When this occurs please indicate the column number in the Columns section "
+"instead of the column name, considering that the first column is 0"
+msgstr ""
+"Cando isto ocorra, indique o número de columna na sección Columnas en lugar "
+"do nome da columna, tendo en conta que a primeira columna é 0"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__comma
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_decimal_sep__comma
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_thousands_sep__comma
+#, fuzzy
+msgid "comma (,)"
+msgstr "coma (,)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__dot
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_decimal_sep__dot
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_thousands_sep__dot
+#, fuzzy
+msgid "dot (.)"
+msgstr "punto (.)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_decimal_sep__none
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_thousands_sep__none
+#, fuzzy
+msgid "none"
+msgstr "ningún"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__float_thousands_sep__quote
+#, fuzzy
+msgid "quote (')"
+msgstr "comiña (')"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__semicolon
+#, fuzzy
+msgid "semicolon (;)"
+msgstr "punto e coma (;)"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__space
+#, fuzzy
+msgid "space"
+msgstr "espazo"
+
+#. module: account_statement_import_sheet_file
+#: model:ir.model.fields.selection,name:account_statement_import_sheet_file.selection__account_statement_import_sheet_mapping__delimiter__tab
+#, fuzzy
+msgid "tab"
+msgstr "tabulador"

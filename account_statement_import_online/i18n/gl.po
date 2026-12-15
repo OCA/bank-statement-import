@@ -1,0 +1,646 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+msgid "%(number)s %(type)s"
+msgstr ""
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_needaction
+#, fuzzy
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__active
+#, fuzzy
+msgid "Active"
+msgstr "Activo"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid "All lines passed filtering"
+msgstr "Todas as liñas pasaron o filtro"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__api_base
+#, fuzzy
+msgid "Api Base"
+msgstr "API base"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_filter
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_form
+#, fuzzy
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_attachment_count
+#, fuzzy
+msgid "Attachment Count"
+msgstr "Número de ficheiros adxuntos"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_pull_wizard_form
+#, fuzzy
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__certificate
+#, fuzzy
+msgid "Certificate"
+msgstr "Certificado"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__certificate_chain
+#, fuzzy
+msgid "Certificate Chain"
+msgstr "Cadea de certificados"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__certificate_private_key
+#, fuzzy
+msgid "Certificate Private Key"
+msgstr "Chave privada do certificado"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__certificate_public_key
+#, fuzzy
+msgid "Certificate Public Key"
+msgstr "Chave pública do certificado"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_pull_debug_form
+#, fuzzy
+msgid "Close"
+msgstr "Pechar"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__company_id
+#, fuzzy
+msgid "Company"
+msgstr "Empresa"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__company_id
+#, fuzzy
+msgid "Company related to this journal"
+msgstr "Empresa relacionada con este diario"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_form
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.view_account_journal_form
+#, fuzzy
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__create_statement
+#, fuzzy
+msgid "Create Statement"
+msgstr "Crear extracto"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__create_statement
+#, fuzzy
+msgid ""
+"Create statements for the downloaded transactions automatically or not."
+msgstr ""
+"Crear extractos para as transaccións descargadas automaticamente ou non."
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__create_uid
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__create_uid
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__create_date
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__create_date
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__currency_id
+#, fuzzy
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__statement_creation_mode__daily
+#, fuzzy
+msgid "Day"
+msgstr "Día"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__interval_type__days
+#, fuzzy
+msgid "Day(s)"
+msgstr "Día(s)"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid ""
+"Failed to obtain statement data for period since {since} until {until}: "
+"{exception}. See server logs for more details."
+msgstr ""
+"Erro ao obter os datos do extracto para o período desde {since} ata {until}: "
+"{exception}. Consulte os rexistros do servidor para obter máis detalles."
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_pull_wizard_form
+#, fuzzy
+msgid "Fetch and display transaction data (for debug purposes)"
+msgstr ""
+"Obtención e visualización de datos de transaccións (con fins de depuración)"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_follower_ids
+#, fuzzy
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_partner_ids
+#, fuzzy
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__date_since
+#, fuzzy
+msgid "From"
+msgstr "Desde"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__has_message
+#, fuzzy
+msgid "Has Message"
+msgstr "Ten unha mensaxe"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__interval_type__hours
+#, fuzzy
+msgid "Hour(s)"
+msgstr "Hora(s)"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__id
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__id
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__message_needaction
+#, fuzzy
+msgid "If checked, new messages require your attention."
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__message_has_error
+#, fuzzy
+msgid "If checked, some messages have a delivery error."
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_pull_wizard_form
+#, fuzzy
+msgid "Import Transactions"
+msgstr "Importar transaccións"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid "Inactive"
+msgstr "Inactivo"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__interval_type
+#, fuzzy
+msgid "Interval Type"
+msgstr "Tipo de intervalo"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_is_follower
+#, fuzzy
+msgid "Is Follower"
+msgstr "É seguidor"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid "Issue with Online Bank Statement self"
+msgstr "Problema co propio extracto bancario en liña"
+
+#. module: account_statement_import_online
+#: model:ir.model,name:account_statement_import_online.model_account_journal
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__journal_id
+#, fuzzy
+msgid "Journal"
+msgstr "Diario"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__key
+#, fuzzy
+msgid "Key"
+msgstr "Clave"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__write_uid
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__write_uid
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__write_date
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__write_date
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__last_successful_run
+#, fuzzy
+msgid "Last successful pull"
+msgstr "Última extracción con éxito"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_has_error
+#, fuzzy
+msgid "Message Delivery error"
+msgstr "Erro de envío de mensaxe"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_ids
+#, fuzzy
+msgid "Messages"
+msgstr "Mensaxes"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__interval_type__minutes
+#, fuzzy
+msgid "Minute(s)"
+msgstr "Minuto(s)"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__statement_creation_mode__monthly
+#, fuzzy
+msgid "Month"
+msgstr "Mes"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+msgid "N/A"
+msgstr ""
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__name
+#, fuzzy
+msgid "Name"
+msgstr "Nome"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/tests/test_account_bank_statement_import_online.py:0
+#, fuzzy
+msgid "Names and dates for statements found: {}"
+msgstr "Nomes e datas dos extractos atopados: {}"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__next_run
+#, fuzzy
+msgid "Next scheduled pull"
+msgstr "Próxima extracción programada"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/tests/test_account_bank_statement_import_online.py:0
+#, fuzzy
+msgid "No statements found in journal"
+msgstr "Non se atoparon extractos no diario"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_needaction_counter
+#, fuzzy
+msgid "Number of Actions"
+msgstr "Número de accións"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__message_has_error_counter
+#, fuzzy
+msgid "Number of errors"
+msgstr "Número de erros"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__message_needaction_counter
+#, fuzzy
+msgid "Number of messages requiring action"
+msgstr "Número de mensaxes que requiren unha acción"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__message_has_error_counter
+#, fuzzy
+msgid "Number of messages with delivery error"
+msgstr "Número de mensaxes con erro de envío"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid ""
+"Of %(lines_provided)s lines provided, %(before)s where before %(since)s, "
+"%(after)s where on or after %(until)sand %(duplicate)s where not unique."
+msgstr ""
+"De %(lines_provided)s liñas proporcionadas, %(before)s foron antes de %"
+"(since)s, %(after)s foron en ou despois de %(until)s e %(duplicate)s non "
+"foron únicos."
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/account_journal.py:0
+#, fuzzy
+msgid "Online (OCA)"
+msgstr "En liña (OCA)"
+
+#. module: account_statement_import_online
+#: model:ir.model,name:account_statement_import_online.model_online_bank_statement_provider
+#: model:ir.model.fields,field_description:account_statement_import_online.field_account_journal__online_bank_statement_provider
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_form
+#, fuzzy
+msgid "Online Bank Statement Provider"
+msgstr "Provedor de extractos bancarios en liña"
+
+#. module: account_statement_import_online
+#: model:ir.actions.act_window,name:account_statement_import_online.online_bank_statement_provider_action
+#: model:ir.ui.menu,name:account_statement_import_online.online_bank_statement_provider_menu
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_filter
+#, fuzzy
+msgid "Online Bank Statement Providers"
+msgstr "Provedores de extractos bancarios en liña"
+
+#. module: account_statement_import_online
+#: model:ir.model,name:account_statement_import_online.model_online_bank_statement_pull_debug
+#, fuzzy
+msgid "Online Bank Statement Pull Debug Wizard"
+msgstr "Asistente de depuración de extractos bancarios en liña"
+
+#. module: account_statement_import_online
+#: model:ir.model,name:account_statement_import_online.model_online_bank_statement_pull_wizard
+#, fuzzy
+msgid "Online Bank Statement Pull Wizard"
+msgstr "Asistente para extraer extractos bancarios en liña"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid ""
+"Online Bank Statement provider \"%(name)s\" failed to obtain statement data "
+"since %(since)s until %(until)s"
+msgstr ""
+"O provedor de extractos bancarios en liña \"%(name)s\" non puido obter os "
+"datos dos extractos desde %(since)s ata %(until)s"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.view_account_journal_form
+#, fuzzy
+msgid "Online Bank Statements (OCA)"
+msgstr "Extractos bancarios en liña (OCA)"
+
+#. module: account_statement_import_online
+#: model:ir.actions.act_window,name:account_statement_import_online.action_online_bank_statements_pull_wizard
+#, fuzzy
+msgid "Online Bank Statements Pull Wizard"
+msgstr "Asistente de extracción de extractos bancarios en liña"
+
+#. module: account_statement_import_online
+#: model:ir.actions.act_window,name:account_statement_import_online.online_bank_statement_pull_debug_action
+#, fuzzy
+msgid "Online bank statements - Debug"
+msgstr "Extractos bancarios en liña - Depurar"
+
+#. module: account_statement_import_online
+#: model:ir.model.constraint,message:account_statement_import_online.constraint_online_bank_statement_provider_journal_id_uniq
+#, fuzzy
+msgid "Only one online banking statement provider per journal!"
+msgstr "Só un provedor de extractos bancarios en liña por diario!"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__origin
+#, fuzzy
+msgid "Origin"
+msgstr "Orixe"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__passphrase
+#, fuzzy
+msgid "Passphrase"
+msgstr "Frase de acceso"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__password
+#, fuzzy
+msgid "Password"
+msgstr "Contrasinal"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.view_account_journal_form
+#, fuzzy
+msgid "Provider"
+msgstr "Provedor"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_form
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.view_account_journal_form
+#, fuzzy
+msgid "Pull Online Bank Statement"
+msgstr "Extraer extracto bancario en liña"
+
+#. module: account_statement_import_online
+#: model:ir.actions.server,name:account_statement_import_online.ir_cron_account_pull_online_bank_statements_ir_actions_server
+#, fuzzy
+msgid "Pull Online Bank Statements"
+msgstr "Extraer extractos bancarios en liña"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid "Pulling online bank statements of: %(provider_names)s"
+msgstr "Obtendo extractos bancarios en liña de: %(provider_names)s"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_debug__data
+#, fuzzy
+msgid "RAW data"
+msgstr "Datos RAW"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__account_number
+#, fuzzy
+msgid "Sanitized Account Number"
+msgstr "Número de conta depurado"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_form
+#, fuzzy
+msgid "Scheduled Pull"
+msgstr "Extracción programada"
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid "Scheduled pull of online bank statements complete."
+msgstr "Finalizada a extracción programada de extractos bancarios en liña."
+
+#. module: account_statement_import_online
+#. odoo-python
+#: code:addons/account_statement_import_online/models/online_bank_statement_provider.py:0
+#, fuzzy
+msgid "Scheduled pull of online bank statements..."
+msgstr "Extracción programada de extractos bancarios en liña..."
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__interval_number
+#, fuzzy
+msgid "Scheduled update interval"
+msgstr "Intervalo de actualización programado"
+
+#. module: account_statement_import_online
+#: model:ir.model.constraint,message:account_statement_import_online.constraint_online_bank_statement_provider_valid_interval_number
+#, fuzzy
+msgid "Scheduled update interval must be greater than zero!"
+msgstr "O intervalo de actualización debe ser superior a cero!"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__service
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_provider_filter
+#, fuzzy
+msgid "Service"
+msgstr "Servizo"
+
+#. module: account_statement_import_online
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online.online_bank_statement_pull_wizard_form
+#, fuzzy
+msgid "Show Transaction Data"
+msgstr "Mostrar datos da transacción"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_account_journal__online_bank_statement_provider_id
+#, fuzzy
+msgid "Statement Provider"
+msgstr "Provedor de extractos"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__currency_id
+#, fuzzy
+msgid "The currency used to enter statement"
+msgstr "A moeda utilizada para introducir extractos."
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__tz
+#, fuzzy
+msgid "Timezone"
+msgstr "Zona horaria"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__tz
+#, fuzzy
+msgid ""
+"Timezone to convert transaction timestamps to prior being saved into a "
+"statement."
+msgstr ""
+"Zona horaria para converter as marcas de tempo das transaccións antes de "
+"gardalas nun extracto."
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_pull_wizard__date_until
+#, fuzzy
+msgid "To"
+msgstr "A"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__statement_creation_mode
+#, fuzzy
+msgid "Transactions interval to obtain"
+msgstr "Intervalo de transaccións para obter"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__update_schedule
+#, fuzzy
+msgid "Update Schedule"
+msgstr "Programación de actualización"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__username
+#, fuzzy
+msgid "Username"
+msgstr "Nome de usuario"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,field_description:account_statement_import_online.field_online_bank_statement_provider__website_message_ids
+#, fuzzy
+msgid "Website Messages"
+msgstr "Mensaxes do sitio web"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields,help:account_statement_import_online.field_online_bank_statement_provider__website_message_ids
+#, fuzzy
+msgid "Website communication history"
+msgstr "Historial de comunicación do sitio web"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__statement_creation_mode__weekly
+#, fuzzy
+msgid "Week"
+msgstr "Semana"
+
+#. module: account_statement_import_online
+#: model:ir.model.fields.selection,name:account_statement_import_online.selection__online_bank_statement_provider__interval_type__weeks
+#, fuzzy
+msgid "Week(s)"
+msgstr "Semana(s)"

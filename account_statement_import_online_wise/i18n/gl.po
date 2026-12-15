@@ -1,0 +1,119 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online_wise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "API base"
+msgstr "Base da API"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "API key"
+msgstr "Chave da API"
+
+#. module: account_statement_import_online_wise
+#. odoo-python
+#: code:addons/account_statement_import_online_wise/models/online_bank_statement_provider_wise.py:0
+#, fuzzy
+msgid "Ending balance unavailable"
+msgstr "Saldo final non dispoñible"
+
+#. module: account_statement_import_online_wise
+#. odoo-python
+#: code:addons/account_statement_import_online_wise/models/online_bank_statement_provider_wise.py:0
+#, fuzzy
+msgid "Fee for %s"
+msgstr "Comisión para %s"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "Generate Key"
+msgstr "Xerar chave"
+
+#. module: account_statement_import_online_wise
+#. odoo-python
+#: code:addons/account_statement_import_online_wise/models/online_bank_statement_provider_wise.py:0
+#, fuzzy
+msgid "No API key specified!"
+msgstr "Non se especificou ningunha chave da API!"
+
+#. module: account_statement_import_online_wise
+#: model:ir.model,name:account_statement_import_online_wise.model_online_bank_statement_provider
+#, fuzzy
+msgid "Online Bank Statement Provider"
+msgstr "Provedor de extractos bancarios en liña"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "Private key"
+msgstr "Chave privada"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "Profile"
+msgstr "Perfil"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "Public key"
+msgstr "Chave pública"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "Strong Customer Authentication"
+msgstr "Autenticación reforzada do cliente"
+
+#. module: account_statement_import_online_wise
+#. odoo-python
+#: code:addons/account_statement_import_online_wise/models/online_bank_statement_provider_wise.py:0
+#, fuzzy
+msgid "Strong Customer Authentication is not configured"
+msgstr "A autenticación reforzada do cliente non está configurada"
+
+#. module: account_statement_import_online_wise
+#. odoo-python
+#: code:addons/account_statement_import_online_wise/models/online_bank_statement_provider_wise.py:0
+#, fuzzy
+msgid "Transaction fee for %s"
+msgstr "Taxa de transacción para %s"
+
+#. module: account_statement_import_online_wise
+#. odoo-python
+#: code:addons/account_statement_import_online_wise/models/online_bank_statement_provider_wise.py:0
+#, fuzzy
+msgid "Unable to parse key"
+msgstr "Non se puido analizar a chave"
+
+#. module: account_statement_import_online_wise
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wise.online_bank_statement_provider_form
+#, fuzzy
+msgid "Wise Configuration"
+msgstr "Configuración de Wise"
+
+#. module: account_statement_import_online_wise
+#: model:ir.model.fields,field_description:account_statement_import_online_wise.field_online_bank_statement_provider__wise_profile
+#, fuzzy
+msgid "Wise Profile"
+msgstr "Perfil de Wise"

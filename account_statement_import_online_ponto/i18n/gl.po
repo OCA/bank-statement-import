@@ -1,0 +1,227 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online_ponto
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "%d transactions present in response data"
+msgstr "%d transaccións presentes nos datos de resposta"
+
+#. module: account_statement_import_online_ponto
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
+#, fuzzy
+msgid "Client ID"
+msgstr "ID de cliente"
+
+#. module: account_statement_import_online_ponto
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
+#, fuzzy
+msgid "Client Secret"
+msgstr "Segredo de cliente"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model.fields.selection,name:account_statement_import_online_ponto.selection__online_bank_statement_provider__ponto_date_field__execution_date
+#, fuzzy
+msgid "Execution Date"
+msgstr "Data de execución"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "GET request on %(url)s"
+msgstr "Solicitude GET en %(url)s"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "GET request to %(url)s with headers %(headers)s and params %(params)s"
+msgstr ""
+"Solicitude GET a %(url)s con cabeceiras %(headers)s e parámetros %(params)s"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "HTTP answer code %(response_code)s from Ponto"
+msgstr "Código de resposta HTTP %(response_code)s de Ponto"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model,name:account_statement_import_online_ponto.model_ponto_interface
+#, fuzzy
+msgid "Interface to all interactions with Ponto API"
+msgstr "Interfaz para todas as interaccións coa API Ponto"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
+#, fuzzy
+msgid ""
+"No bank account number configured for the journal '{journal}'. Please set "
+"the Account Number field in the journal configuration."
+msgstr ""
+"Non hai ningún número de conta bancaria configurado para o diario '{journal}"
+"'. Estableza o campo Número de conta na configuración do diario."
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
+#, fuzzy
+msgid "No lines were retrieved from Ponto"
+msgstr "Non se recuperaron liñas de Ponto"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "No transactions where found in data %(data)s"
+msgstr "Non se atoparon transaccións nos datos %(data)s"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model,name:account_statement_import_online_ponto.model_online_bank_statement_provider
+#, fuzzy
+msgid "Online Bank Statement Provider"
+msgstr "Provedor de extractos bancarios en liña"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "POST request on %(url)s"
+msgstr "Solicitude POST en %(url)s"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "Please fill login and key."
+msgstr "Por favor, encha o login e a clave."
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "Ponto : no token"
+msgstr "Ponto: sen token"
+
+#. module: account_statement_import_online_ponto
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_ponto.online_bank_statement_provider_form
+#, fuzzy
+msgid "Ponto Config"
+msgstr "Configuración de Ponto"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model.fields,field_description:account_statement_import_online_ponto.field_online_bank_statement_provider__ponto_date_field
+#, fuzzy
+msgid "Ponto Date Field"
+msgstr "Campo de data de Ponto"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model.fields,field_description:account_statement_import_online_ponto.field_online_bank_statement_provider__ponto_last_identifier
+#, fuzzy
+msgid "Ponto Last Identifier"
+msgstr "Último identificador de Ponto"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid ""
+"Ponto configuration error: No accounts found in your Ponto integration.\n"
+"\n"
+"Please add at least one account to your Custom Integration at https://myponto.com/"
+msgstr ""
+"Erro de configuración de Ponto: non se atoparon contas na súa integración de "
+"Ponto.\n"
+"\n"
+"Engada polo menos unha conta na súa Integración personalizada en https://"
+"myponto.com/"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid ""
+"Ponto configuration error: Odoo bank account number '{account}' not found in Ponto accounts.\n"
+"\n"
+"Available Ponto accounts:\n"
+"{ponto_ibans}\n"
+"\n"
+"Please verify that:\n"
+"1. The Account Number in Odoo matches a Ponto account reference\n"
+"2. The account is added to your Ponto integration\n"
+msgstr ""
+"Erro de configuración de Ponto: o número de conta bancaria de Odoo '{account}"
+"' non se atopou nas contas de Ponto.\n"
+"\n"
+"Contas de Ponto dispoñibles:\n"
+"{ponto_ibans}\n"
+"\n"
+"Verifique que:\n"
+"1. O Número de conta en Odoo coincide cunha referencia de conta de Ponto\n"
+"2. A conta está engadida á súa integración de Ponto\n"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
+#, fuzzy
+msgid "Ponto obtain all new statement data for journal %s"
+msgstr "Ponto: obter todos os datos dos novos extractos para o diario %s"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/online_bank_statement_provider_ponto.py:0
+#, fuzzy
+msgid ""
+"Ponto obtain statement data for journal %(journal)s from %(date_since)s to "
+"%(date_until)s"
+msgstr ""
+"Ponto obtén os datos do extracto do diario %(journal)s desde %(date_since)s "
+"ata %(date_until)s"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model.fields,help:account_statement_import_online_ponto.field_online_bank_statement_provider__ponto_date_field
+#, fuzzy
+msgid ""
+"Select the Ponto date field that will be used for the Odoo bank statement "
+"line date."
+msgstr ""
+"Seleccione o campo de data de Ponto que se utilizará para a data da liña do "
+"extracto bancario de Odoo."
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/models/ponto_interface.py:0
+#, fuzzy
+msgid "Server returned status code {response_code}: {response_text}"
+msgstr "O servidor devolveu o código de estado {response_code}: {response_text}"
+
+#. module: account_statement_import_online_ponto
+#. odoo-python
+#: code:addons/account_statement_import_online_ponto/tests/test_account_statement_import_online_ponto.py:0
+#, fuzzy
+msgid "Statement contains transactions: %s"
+msgstr "O extracto contén transaccións: %s"
+
+#. module: account_statement_import_online_ponto
+#: model:ir.model.fields.selection,name:account_statement_import_online_ponto.selection__online_bank_statement_provider__ponto_date_field__value_date
+#, fuzzy
+msgid "Value Date"
+msgstr "Data valor"

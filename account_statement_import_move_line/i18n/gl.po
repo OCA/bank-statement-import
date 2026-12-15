@@ -1,0 +1,220 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_move_line
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_statement_import_move_line
+#. odoo-python
+#: code:addons/account_statement_import_move_line/wizards/account_statement_line_create.py:0
+#, fuzzy
+msgid "%(journal_code)s Statement %(date)s"
+msgstr "%(journal_code)s Extracto %(date)s"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.view_bank_statement_form
+#, fuzzy
+msgid "<span class=\"o_stat_text\">Import Journal Items</span>"
+msgstr "<span class=\"o_stat_text\">Importar apuntes contables</span>"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Add All Move Lines"
+msgstr "Engadir todos os apuntamentos contables"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields.selection,name:account_statement_import_move_line.selection__account_statement_line_create__target_move__all
+#, fuzzy
+msgid "All Entries"
+msgstr "Todos os asentos"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields.selection,name:account_statement_import_move_line.selection__account_statement_line_create__target_move__posted
+#, fuzzy
+msgid "All Posted Entries"
+msgstr "Todos os asentos publicados"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__statement_id
+#, fuzzy
+msgid "Bank Statement"
+msgstr "Extracto bancario"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Choose Move Lines Filter Options"
+msgstr "Escoller opcións de filtro de apuntes"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid ""
+"Click on Add All Move Lines to auto-select the move lines matching the above"
+" criteria or click on Add an item to manually select the move lines filtered"
+" by the above criteria."
+msgstr ""
+"Pulse en \"Engadir todos os apuntamentos\" para seleccionar automaticamente "
+"os apuntamentos que coincidan cos criterios anteriores ou pulse en \"Engadir "
+"un elemento\" para seleccionar manualmente as liñas filtradas polos "
+"criterios anteriores."
+
+#. module: account_statement_import_move_line
+#: model:ir.actions.act_window,name:account_statement_import_move_line.account_statement_line_create_action
+#, fuzzy
+msgid "Create Lines from Move Lines"
+msgstr "Crear liñas desde apuntes"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Create Statement Lines"
+msgstr "Crear liñas do extracto"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__due_date
+#: model:ir.model.fields.selection,name:account_statement_import_move_line.selection__account_statement_line_create__date_type__due
+#, fuzzy
+msgid "Due Date"
+msgstr "Data de vencemento"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_journal_dashboard_kanban_view
+#, fuzzy
+msgid "Import Journal Items"
+msgstr "Importar apuntes contables"
+
+#. module: account_statement_import_move_line
+#: model:ir.model,name:account_statement_import_move_line.model_account_move_line
+#, fuzzy
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__journal_ids
+#, fuzzy
+msgid "Journals Filter"
+msgstr "Filtro de diarios"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Keep empty for using all journals"
+msgstr "Deixar baleiro para usar todos os diarios"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__invoice
+#, fuzzy
+msgid "Linked to an Invoice or Refund"
+msgstr "Vinculado a unha factura ou factura rectificativa"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__move_date
+#: model:ir.model.fields.selection,name:account_statement_import_move_line.selection__account_statement_line_create__date_type__move
+#, fuzzy
+msgid "Move Date"
+msgstr "Data do asento"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__move_line_ids
+#, fuzzy
+msgid "Move Lines"
+msgstr "Liñas de movemento"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__partner_id
+#, fuzzy
+msgid "Partner Related"
+msgstr "Empresa relacionada"
+
+#. module: account_statement_import_move_line
+#. odoo-python
+#: code:addons/account_statement_import_move_line/wizards/account_statement_line_create.py:0
+#, fuzzy
+msgid "Select Move Lines to Create Statement"
+msgstr "Seleccionar apuntes para crear extracto"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Selected Move Lines to Create Lines"
+msgstr "Apuntes seleccionados para crear liñas"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__target_move
+#, fuzzy
+msgid "Target Moves"
+msgstr "Movementos destino"
+
+#. module: account_statement_import_move_line
+#: model_terms:ir.ui.view,arch_db:account_statement_import_move_line.account_statement_line_create_view_form
+#, fuzzy
+msgid "Total Residual"
+msgstr "Total residual"
+
+#. module: account_statement_import_move_line
+#: model:ir.model.fields,field_description:account_statement_import_move_line.field_account_statement_line_create__date_type
+#, fuzzy
+msgid "Type of Date Filter"
+msgstr "Filtro de tipo de data"
+
+#. module: account_statement_import_move_line
+#: model:ir.model,name:account_statement_import_move_line.model_account_statement_line_create
+#, fuzzy
+msgid "Wizard to create statement lines"
+msgstr "Asistente para crear liñas de extracto"
