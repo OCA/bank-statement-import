@@ -3,7 +3,6 @@
 import json
 from datetime import datetime
 
-import pytz
 import requests
 
 from odoo import api, fields, models
@@ -31,15 +30,6 @@ class OnlineBankStatementProviderQonto(models.Model):
                 date_until,
             )
         return self._qonto_obtain_statement_data(date_since, date_until)
-
-    def _get_statement_date(self, date_since, date_until):
-        self.ensure_one()
-        if self.service != "qonto":
-            return super()._get_statement_date(
-                date_since,
-                date_until,
-            )
-        return date_since.astimezone(pytz.timezone("Europe/Paris")).date()
 
     #########
     # qonto #
