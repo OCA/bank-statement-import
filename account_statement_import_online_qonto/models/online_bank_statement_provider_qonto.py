@@ -67,12 +67,10 @@ class OnlineBankStatementProviderQonto(models.Model):
         params = {"iban": self.account_number}
         if bank_account_id:
             params.update({"bank_account_id": bank_account_id})
-        # settled_at_to param isn't well formatted (ISO 8601) or year is out of range".
-        # We set the last day of the year in such case.
-        if date_since and date_until and date_since.year != date_until.year:
-            date_until = fields.Datetime.from_string(
-                f"{date_since.year}-12-31 23:59:59"
-            )
+        # Qonto rejects a settled_at_to in a year after the current one
+        # ("year is out of range"), and nothing is settled in the future.
+        if date_until:
+            date_until = min(date_until, fields.Datetime.now())
         if date_since:
             params["settled_at_from"] = (
                 date_since.replace(microsecond=0).isoformat() + "Z"

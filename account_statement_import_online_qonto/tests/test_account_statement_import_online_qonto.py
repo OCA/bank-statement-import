@@ -171,3 +171,45 @@ class TestAccountStatementImportOnlineQonto(TransactionCase):
         with mock.patch(_requests_get, return_value=response):
             with self.assertRaisesRegex(UserError, "401"):
                 self.provider._qonto_get_bank_account_ids()
+
+    def test_qonto_transactions_new_year(self):
+        # Daily statement of January 1st in Europe/Paris, pulled that morning
+        self.provider.write({"username": "login", "password": "key"})
+        responses = [
+            mock.Mock(
+                status_code=200,
+                text=json.dumps(
+                    {
+                        "transactions": [{"transaction_id": tid}],
+                        "meta": {"total_pages": 2},
+                    }
+                ),
+            )
+            for tid in ("t1", "t2")
+        ]
+        with (
+            mock.patch(_requests_get, side_effect=responses) as get,
+            mock.patch.object(
+                fields.Datetime, "now", return_value=datetime(2027, 1, 1, 9, 0)
+            ),
+        ):
+            transactions = self.provider._qonto_obtain_transactions(
+                "018f71db-c635-78b5-b90a-ea05de98c2bf",
+                datetime(2026, 12, 31, 23, 0),
+                datetime(2027, 1, 1, 23, 0),
+            )
+        self.assertEqual([t["transaction_id"] for t in transactions], ["t1", "t2"])
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(
+            get.call_args.args[0], "https://thirdparty.qonto.com/v2/transactions"
+        )
+        self.assertEqual(
+            get.call_args.kwargs["params"],
+            {
+                "iban": "FR0214508000302245362775K46",
+                "bank_account_id": "018f71db-c635-78b5-b90a-ea05de98c2bf",
+                "settled_at_from": "2026-12-31T23:00:00Z",
+                "settled_at_to": "2027-01-01T09:00:00Z",
+                "current_page": 2,
+            },
+        )
