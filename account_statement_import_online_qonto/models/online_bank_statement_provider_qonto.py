@@ -64,7 +64,7 @@ class OnlineBankStatementProviderQonto(models.Model):
                 res[iban] = account.get("id", "")
             return res
         raise UserError(
-            self.env_(
+            self.env._(
                 "%(status_code)s \n\n %(response_text)s",
                 status_code=response.status_code,
                 response_text=response.text,
