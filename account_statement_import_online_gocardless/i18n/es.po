@@ -267,6 +267,3 @@ msgid ""
 msgstr ""
 "Su número de cuenta %(iban_number)s no está en los números de cuenta IBAN "
 "encontrados %(accounts_iban)s, por favor compruébelo"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificación el"

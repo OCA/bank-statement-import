@@ -6,7 +6,8 @@ from unittest import mock
 from dateutil.relativedelta import relativedelta
 
 from odoo import fields
-from odoo.tests import common
+
+from odoo.addons.base.tests.common import BaseCommon
 
 _module_ns = "odoo.addons.account_statement_import_online_gocardless"
 _provider_class = (
@@ -14,7 +15,9 @@ _provider_class = (
 )
 
 
-class TestAccountBankAccountStatementImportOnlineGocardless(common.TransactionCase):
+class TestAccountBankAccountStatementImportOnlineGocardless(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -23,10 +26,9 @@ class TestAccountBankAccountStatementImportOnlineGocardless(common.TransactionCa
         cls.currency_eur.write({"active": True})
         bank_account = cls.env["res.partner.bank"].create(
             {
-                "acc_number": "NL77ABNA0574908765",
-                "partner_id": cls.env.ref("base.main_partner").id,
-                "company_id": cls.env.ref("base.main_company").id,
-                "bank_id": cls.env.ref("base.res_bank_1").id,
+                "account_number": "NL77ABNA0574908765",
+                "partner_id": cls.env.user.company_id.partner_id.id,
+                "company_id": cls.env.company.id,
             }
         )
         cls.journal = cls.env["account.journal"].create(

@@ -21,13 +21,13 @@ Online Bank Statements: GoCardless
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fbank--statement--import-lightgray.png?logo=github
-    :target: https://github.com/OCA/bank-statement-import/tree/19.0/account_statement_import_online_gocardless
+    :target: https://github.com/OCA/bank-statement-import/tree/20.0/account_statement_import_online_gocardless
     :alt: OCA/bank-statement-import
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/bank-statement-import-19-0/bank-statement-import-19-0-account_statement_import_online_gocardless
+    :target: https://translation.odoo-community.org/projects/bank-statement-import-20-0/bank-statement-import-20-0-account_statement_import_online_gocardless
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/bank-statement-import&target_branch=19.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/bank-statement-import&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -98,8 +98,8 @@ To configure online bank statements provider:
 
 14. If not, an error message will be logged either in the chatter.
 
-.. |image_01| image:: https://raw.githubusercontent.com/OCA/bank-statement-import/19.0/account_statement_import_online_gocardless/static/img/gocardless_configuration.png
-.. |image_02| image:: https://raw.githubusercontent.com/OCA/bank-statement-import/19.0/account_statement_import_online_gocardless/static/img/gocardless_bank_selection.png
+.. |image_01| image:: https://raw.githubusercontent.com/OCA/bank-statement-import/20.0/account_statement_import_online_gocardless/static/img/gocardless_configuration.png
+.. |image_02| image:: https://raw.githubusercontent.com/OCA/bank-statement-import/20.0/account_statement_import_online_gocardless/static/img/gocardless_bank_selection.png
 
 Usage
 =====
@@ -121,7 +121,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/bank-statement-import/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/bank-statement-import/issues/new?body=module:%20account_statement_import_online_gocardless%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/bank-statement-import/issues/new?body=module:%20account_statement_import_online_gocardless%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -137,22 +137,22 @@ Authors
 Contributors
 ------------
 
-- `ForgeFlow <https://www.forgeflow.com>`__:
+-  `ForgeFlow <https://www.forgeflow.com>`__:
 
-  - Christopher Ormaza
-  - Jordi Ballester
+   -  Christopher Ormaza
+   -  Jordi Ballester
 
-- `Tecnativa <https://www.tecnativa.com>`__:
+-  `Tecnativa <https://www.tecnativa.com>`__:
 
-  - Pedro M. Baeza
+   -  Pedro M. Baeza
 
-- `Alusage <https://nicolas.alusage.fr>`__:
+-  `Alusage <https://nicolas.alusage.fr>`__:
 
-  - Nicolas JEUDY <https://github.com/njeudy>
+   -  Nicolas JEUDY <https://github.com/njeudy>
 
-- `ArPol <https://arpol.fr>`__:
+-  `ArPol <https://arpol.fr>`__:
 
-  - Armand POLMARD
+   -  Armand POLMARD
 
 Maintainers
 -----------
@@ -167,6 +167,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/bank-statement-import <https://github.com/OCA/bank-statement-import/tree/19.0/account_statement_import_online_gocardless>`_ project on GitHub.
+This module is part of the `OCA/bank-statement-import <https://github.com/OCA/bank-statement-import/tree/20.0/account_statement_import_online_gocardless>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

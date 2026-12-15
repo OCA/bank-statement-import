@@ -146,7 +146,7 @@ class OnlineBankStatementProvider(models.Model):
             [
                 ("service", "=", "gocardless"),
                 ("gocardless_requisition_id", "!=", False),
-                ("journal_id.bank_id", "=", self.journal_id.bank_id.id),
+                ("journal_id.bank_account_id", "=", self.journal_id.bank_account_id.id),
                 ("id", "!=", self.id),
             ],
             limit=1,
@@ -258,7 +258,7 @@ class OnlineBankStatementProvider(models.Model):
             if account_data:
                 accounts_iban.append(account_data["iban"])
                 if (
-                    self.journal_id.bank_account_id.sanitized_acc_number
+                    self.journal_id.bank_account_id.sanitized_account_number
                     == account_data["iban"].upper()
                 ):
                     found_account = True
@@ -268,9 +268,12 @@ class OnlineBankStatementProvider(models.Model):
             agreement_data = self._gocardless_request_agreement(
                 requisition_data["agreement"]
             )
-            self.gocardless_requisition_expiration = datetime.strptime(
-                agreement_data["accepted"], "%Y-%m-%dT%H:%M:%S.%fZ"
-            ) + relativedelta(days=agreement_data["access_valid_for_days"])
+            accepted = datetime.strptime(
+                agreement_data["accepted"], "%Y-%m-%dT%H:%M:%S.%f%z"
+            )
+            self.gocardless_requisition_expiration = (
+                accepted + relativedelta(days=agreement_data["access_valid_for_days"])
+            ).replace(tzinfo=None)
             self.sudo().message_post(
                 body=self.env._(
                     "Your account number %s is successfully attached.",
@@ -336,7 +339,7 @@ class OnlineBankStatementProvider(models.Model):
                 )
             )
             return [], {}
-        own_acc_number = self.journal_id.bank_account_id.sanitized_acc_number
+        own_acc_number = self.journal_id.bank_account_id.sanitized_account_number
         transactions = self._gocardless_request_transactions(date_since, date_until)
         res = []
         sequence = 0
