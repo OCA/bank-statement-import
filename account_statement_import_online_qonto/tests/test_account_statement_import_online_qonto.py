@@ -27,7 +27,7 @@ class TestAccountStatementImportOnlineQonto(TransactionCase):
         cls.OnlineBankStatementProvider = cls.env["online.bank.statement.provider"]
         cls.AccountBankStatement = cls.env["account.bank.statement"]
         cls.AccountBankStatementLine = cls.env["account.bank.statement.line"]
-
+        cls.currency_eur.write({"active": True})
         cls.bank_account = cls.ResPartnerBank.create(
             {
                 "acc_number": "FR0214508000302245362775K46",
