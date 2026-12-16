@@ -1,4 +1,4 @@
 # generated from manifests external_dependencies
 ofxparse
-plaid-python
+plaid-python<48
 xlrd
