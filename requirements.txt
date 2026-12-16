@@ -2,5 +2,5 @@
 chardet
 ofxparse
 ofxtools<1
-plaid-python
+plaid-python<=47.0.0
 xlrd
