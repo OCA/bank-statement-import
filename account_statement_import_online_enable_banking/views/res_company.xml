@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_company_form_enable_banking" model="ir.ui.view">
+        <field name="name">res.company.form.enable.banking</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="enable_banking"
+                    string="Enable Banking Legal Pages"
+                    groups="base.group_system"
+                >
+                    <button
+                        name="action_eb_draft"
+                        string="Prepare drafts"
+                        type="object"
+                        invisible="eb_publish or (eb_privacy and eb_terms)"
+                    />
+                    <group>
+                        <field name="eb_public_email" />
+                        <field
+                            name="eb_privacy"
+                            placeholder="Describe the information collected, storage, recipients, retention and rights."
+                        />
+                        <field
+                            name="eb_terms"
+                            placeholder="Describe authorized users, read-only access and how to revoke consent."
+                        />
+                        <field name="eb_publish" />
+                    </group>
+                    <group string="Application URLs">
+                        <field name="eb_callback_url" widget="CopyClipboardChar" />
+                        <field name="eb_privacy_url" widget="CopyClipboardChar" />
+                        <field name="eb_terms_url" widget="CopyClipboardChar" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <template id="public_document" name="Enable Banking public document">
+        <html>
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <meta name="robots" content="noindex" />
+                <title><t t-out="title" /> | <t t-out="company_name" /></title>
+            </head>
+            <body
+                style="font: 17px/1.6 system-ui, sans-serif; color: #233346; margin: 0;"
+            >
+                <main
+                    style="max-width: 42rem; margin: 3rem auto; padding: 0 1.5rem; overflow-wrap: anywhere;"
+                >
+                    <p style="color: #246962;"><strong
+                        t-out="company_name"
+                    /> · Enable Banking</p>
+                    <h1 t-out="title" />
+                    <div style="white-space: pre-wrap;" t-out="body_text" />
+                    <hr />
+                    <p>
+                        <a t-att-href="'mailto:' + contact" t-out="contact" />
+                    </p>
+                    <a t-att-href="other_path" t-out="other_title" />
+                </main>
+            </body>
+        </html>
+    </template>
+</odoo>

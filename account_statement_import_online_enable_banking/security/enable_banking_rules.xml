@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="enable_banking_application_company_rule" model="ir.rule">
+        <field name="name">Enable Banking applications by company</field>
+        <field name="model_id" ref="model_enable_banking_application" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="enable_banking_session_company_rule" model="ir.rule">
+        <field name="name">Enable Banking sessions by company</field>
+        <field name="model_id" ref="model_enable_banking_session" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
