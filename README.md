@@ -40,6 +40,7 @@ addon | version | maintainers | summary
 [account_statement_import_online_wise](account_statement_import_online_wise/) | 18.0.1.1.0 | <a href='https://github.com/alexey-pelykh'><img src='https://github.com/alexey-pelykh.png' width='32' height='32' style='border-radius:50%;' alt='alexey-pelykh'/></a> | Online bank statements for Wise.com
 [account_statement_import_sheet_file](account_statement_import_sheet_file/) | 18.0.1.1.4 | <a href='https://github.com/alexey-pelykh'><img src='https://github.com/alexey-pelykh.png' width='32' height='32' style='border-radius:50%;' alt='alexey-pelykh'/></a> | Import TXT/CSV or XLSX files as Bank Statements in Odoo
 [account_statement_import_sheet_html_file](account_statement_import_sheet_html_file/) | 18.0.1.0.1 | <a href='https://github.com/Daemo00'><img src='https://github.com/Daemo00.png' width='32' height='32' style='border-radius:50%;' alt='Daemo00'/></a> | Import XLSX files that are HTML as Bank Statements
+[account_statement_line_clearing_date](account_statement_line_clearing_date/) | 18.0.1.0.0 |  | Order bank statements by a line's clearing date.
 [account_statement_line_order](account_statement_line_order/) | 18.0.1.0.0 |  | Adds ordering option on bank statement lines
 
 [//]: # (end addons)
