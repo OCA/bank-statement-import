@@ -1,8 +1,9 @@
 [project]
 name = "odoo-addons-oca-bank-statement-import"
-version = "20.0.20261215.0"
+version = "20.0.20261217.0"
 dependencies = [
     "odoo-addon-account_statement_import_base==20.0.*",
+    "odoo-addon-account_statement_import_file==20.0.*",
     "odoo-addon-account_statement_import_online==20.0.*",
 ]
 classifiers=[
