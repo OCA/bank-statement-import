@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="online_bank_statement_provider_form" model="ir.ui.view">
+        <field name="name">online.bank.statement.provider.form.enable.banking</field>
+        <field name="model">online.bank.statement.provider</field>
+        <field
+            name="inherit_id"
+            ref="account_statement_import_online.online_bank_statement_provider_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='main']" position="inside">
+                <group
+                    name="enable_banking"
+                    string="Enable Banking"
+                    invisible="service != 'enable_banking'"
+                >
+                    <field
+                        name="enable_banking_app_id"
+                        domain="[('company_id', '=', company_id)]"
+                    />
+                    <field name="enable_banking_session_ref" invisible="1" />
+                    <field name="enable_banking_country_id" />
+                    <field name="enable_banking_psu_type" />
+                    <field name="enable_banking_bank" />
+                    <field name="enable_banking_expiration" />
+                    <field name="enable_banking_session_id" invisible="1" />
+                    <button
+                        name="action_enable_banking_reuse_session"
+                        type="object"
+                        string="Reuse Existing Session"
+                        colspan="2"
+                    />
+                    <button
+                        name="action_enable_banking_select_bank"
+                        type="object"
+                        string="Connect / Renew"
+                        colspan="2"
+                    />
+                    <button
+                        name="action_enable_banking_disconnect"
+                        type="object"
+                        string="Disconnect"
+                        invisible="not enable_banking_session_id"
+                        confirm="Disconnect this journal? The authorization is revoked if no other journal uses it."
+                        colspan="2"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,3 +1,7 @@
 # generated from manifests external_dependencies
+PyJWT
+cryptography
 ofxparse
+pytz
+requests
 xlrd

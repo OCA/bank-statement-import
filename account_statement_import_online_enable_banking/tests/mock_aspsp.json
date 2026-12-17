@@ -1,0 +1,216 @@
+{
+  "accounts": [
+    {
+      "info": {
+        "account_id": {
+          "iban": "ES9121000418450200051332"
+        },
+        "all_account_ids": [
+          {
+            "scheme_name": "IBAN",
+            "identification": "ES9121000418450200051332"
+          }
+        ],
+        "currency": "EUR",
+        "cash_account_type": "CACC",
+        "usage": "PRIV",
+        "name": "Demo Odoo",
+        "details": "Cuenta ficticia",
+        "resource_id": "bdeb371e-1405-40f3-9b9c-5c5699025137"
+      },
+      "transactions": [
+        {
+          "entry_reference": "DEMO-001",
+          "transaction_amount": {
+            "amount": "1000.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "CRDT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 001"],
+          "debtor": {
+            "name": "Contact 1"
+          }
+        },
+        {
+          "entry_reference": "DEMO-002",
+          "transaction_amount": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 002"],
+          "creditor": {
+            "name": "Contact 2"
+          }
+        },
+        {
+          "entry_reference": "DEMO-003",
+          "transaction_amount": {
+            "amount": "200.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "CRDT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 003"],
+          "debtor": {
+            "name": "Contact 3"
+          }
+        },
+        {
+          "entry_reference": "DEMO-004",
+          "transaction_amount": {
+            "amount": "50.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 004"],
+          "creditor": {
+            "name": "Contact 4"
+          }
+        },
+        {
+          "entry_reference": "DEMO-005",
+          "transaction_amount": {
+            "amount": "25.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 005"],
+          "creditor": {
+            "name": "Contact 5"
+          }
+        },
+        {
+          "entry_reference": "DEMO-006",
+          "transaction_amount": {
+            "amount": "10.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 006"],
+          "creditor": {
+            "name": "Contact 6"
+          }
+        },
+        {
+          "entry_reference": "DEMO-007",
+          "transaction_amount": {
+            "amount": "50.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "CRDT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 007"],
+          "debtor": {
+            "name": "Contact 7"
+          }
+        },
+        {
+          "entry_reference": "DEMO-008",
+          "transaction_amount": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "CRDT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 008"],
+          "debtor": {
+            "name": "Contact 8"
+          }
+        },
+        {
+          "entry_reference": "DEMO-009",
+          "transaction_amount": {
+            "amount": "15.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 009"],
+          "creditor": {
+            "name": "Contact 9"
+          }
+        },
+        {
+          "entry_reference": "DEMO-010",
+          "transaction_amount": {
+            "amount": "20.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 010"],
+          "creditor": {
+            "name": "Contact 10"
+          }
+        },
+        {
+          "entry_reference": "DEMO-011",
+          "transaction_amount": {
+            "amount": "30.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 011"],
+          "creditor": {
+            "name": "Contact 11"
+          }
+        },
+        {
+          "entry_reference": "DEMO-012",
+          "transaction_amount": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "status": "BOOK",
+          "credit_debit_indicator": "DBIT",
+          "booking_date": "2026-12-10",
+          "value_date": "2026-12-10",
+          "remittance_information": ["Odoo test 012"],
+          "creditor": {
+            "name": "Contact 12"
+          }
+        }
+      ],
+      "balances": [
+        {
+          "balance_type": "CLBD",
+          "reference_date": "2026-12-10",
+          "balance_amount": {
+            "currency": "EUR",
+            "amount": "1000.00"
+          },
+          "name": "Closing booked balance"
+        }
+      ]
+    }
+  ]
+}

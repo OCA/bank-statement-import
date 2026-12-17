@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_enable_banking_select_bank,enable.banking.select.bank,model_enable_banking_select_bank,account.group_account_user,1,1,1,1
+access_enable_banking_select_bank_line,enable.banking.select.bank.line,model_enable_banking_select_bank_line,account.group_account_user,1,1,1,1
+access_enable_banking_application_user,enable.banking.application user,model_enable_banking_application,account.group_account_user,1,0,0,0
+access_enable_banking_application_manager,enable.banking.application manager,model_enable_banking_application,account.group_account_manager,1,1,1,1
+access_enable_banking_application_system,enable.banking.application system,model_enable_banking_application,base.group_system,1,1,1,1
+access_enable_banking_session_user,enable.banking.session user,model_enable_banking_session,account.group_account_user,1,0,0,0
+access_enable_banking_session_system,enable.banking.session system,model_enable_banking_session,base.group_system,1,0,0,0

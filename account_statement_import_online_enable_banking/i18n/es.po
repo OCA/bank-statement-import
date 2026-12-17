@@ -1,0 +1,681 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online_enable_banking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 09:39+0000\n"
+"PO-Revision-Date: 2026-12-14 09:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/res_company.py:0
+msgid ""
+"%(company)s uses Enable Banking to import authorized bank transactions into Odoo for accounting and reconciliation. Data may include IBANs, dates, amounts, descriptions and counterparty information.\n"
+"\n"
+"Banks provide the information through Enable Banking. Imported transactions are stored in the Odoo database.\n"
+"\n"
+"[Complete the legal basis, hosting, recipients, transfers, retention and rights.]\n"
+"\n"
+"For privacy inquiries, please use the contact information displayed below."
+msgstr ""
+"%(company)s utiliza Enable Banking para importar movimientos bancarios autorizados en Odoo con fines contables y de conciliación. Los datos pueden incluir IBAN, fechas, importes, conceptos y datos de contrapartes.\n"
+"\n"
+"Los bancos proporcionan la información a través de Enable Banking. Los movimientos importados se almacenan en la base de datos de Odoo.\n"
+"\n"
+"[Completar la base jurídica, alojamiento, destinatarios, transferencias, conservación y derechos.]\n"
+"\n"
+"Para consultas sobre privacidad, utiliza el contacto indicado al pie de la página."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "A booked transaction has no date."
+msgstr "Un movimiento contabilizado carece de fecha."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid ""
+"A booked transaction has no stable entry reference. Import stopped to avoid "
+"duplicates."
+msgstr ""
+"Un movimiento carece de referencia estable. Se ha detenido la importación "
+"para evitar duplicados."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__accounts
+msgid "Accounts"
+msgstr "Cuentas bancarias"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__application_id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__application_id
+msgid "Application"
+msgstr "Aplicación"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.res_company_form_enable_banking
+msgid "Application URLs"
+msgstr "URL de la aplicación"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__bank_id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__bank
+msgid "Bank"
+msgstr "Banco"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.enable_banking_application_form
+msgid "Bank Sessions"
+msgstr "Sesiones bancarias"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Bank authorizations must be managed through the connection actions."
+msgstr ""
+"Las autorizaciones bancarias deben gestionarse mediante las acciones de "
+"conexión."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields.selection,name:account_statement_import_online_enable_banking.selection__enable_banking_session__psu_type__business
+#: model:ir.model.fields.selection,name:account_statement_import_online_enable_banking.selection__online_bank_statement_provider__enable_banking_psu_type__business
+msgid "Business"
+msgstr "Empresa"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.enable_banking_select_bank_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model,name:account_statement_import_online_enable_banking.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__company_id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/res_company.py:0
+msgid "Complete the draft sections before publishing."
+msgstr "Completa los apartados del borrador antes de publicar."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Configure an Enable Banking application for this company."
+msgstr "Configura una aplicación de Enable Banking para esta compañía."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid ""
+"Configure the application, bank account, country and customer type first."
+msgstr ""
+"Configura primero la aplicación, la cuenta bancaria, el país y el tipo de "
+"titular."
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.enable_banking_select_bank_form
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.online_bank_statement_provider_form
+msgid "Connect / Renew"
+msgstr "Conectar / Renovar"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid ""
+"Connect or renew the Enable Banking authorization before importing "
+"transactions."
+msgstr ""
+"Conecta o renueva la autorización de Enable Banking antes de importar "
+"movimientos."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Could not connect to Enable Banking."
+msgstr "No se ha podido conectar con Enable Banking."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__country_id
+msgid "Country"
+msgstr "País"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid ""
+"Create a new application instead of changing an application with sessions."
+msgstr ""
+"Crea una aplicación nueva en lugar de modificar una aplicación que tiene "
+"sesiones."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__create_uid
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__create_uid
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__create_uid
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__create_date
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__create_date
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__create_date
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_public_email
+msgid "Data protection contact"
+msgstr "Correo de protección de datos"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.res_company_form_enable_banking
+msgid "Describe authorized users, read-only access and how to revoke consent."
+msgstr ""
+"Describe los usuarios autorizados, el acceso de lectura y la revocación del "
+"consentimiento."
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.res_company_form_enable_banking
+msgid ""
+"Describe the information collected, storage, recipients, retention and "
+"rights."
+msgstr ""
+"Indica los datos tratados, su almacenamiento, destinatarios, conservación y "
+"derechos."
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.online_bank_statement_provider_form
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.online_bank_statement_provider_form
+msgid ""
+"Disconnect this journal? The authorization is revoked if no other journal "
+"uses it."
+msgstr ""
+"¿Desconectar este diario? La autorización se revocará si ningún otro diario "
+"la utiliza."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__display_name
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.online_bank_statement_provider_form
+msgid "Enable Banking"
+msgstr "Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_account_id
+msgid "Enable Banking Account"
+msgstr "Cuenta de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_app_id
+msgid "Enable Banking App"
+msgstr "Aplicación de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model,name:account_statement_import_online_enable_banking.model_enable_banking_application
+msgid "Enable Banking Application"
+msgstr "Aplicación de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.actions.act_window,name:account_statement_import_online_enable_banking.enable_banking_application_action
+#: model:ir.ui.menu,name:account_statement_import_online_enable_banking.enable_banking_application_menu
+msgid "Enable Banking Applications"
+msgstr "Aplicaciones de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_bank
+msgid "Enable Banking Bank"
+msgstr "Banco vinculado"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_country_id
+msgid "Enable Banking Country"
+msgstr "País del banco"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_expiration
+msgid "Enable Banking Expiration"
+msgstr "Caducidad del consentimiento"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_expiry_notified
+msgid "Enable Banking Expiry Notified"
+msgstr "Aviso de caducidad enviado"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_iban
+msgid "Enable Banking Iban"
+msgstr "IBAN de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.res_company_form_enable_banking
+msgid "Enable Banking Legal Pages"
+msgstr "Páginas legales de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_psu_type
+msgid "Enable Banking Psu Type"
+msgstr "Tipo de titular"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model,name:account_statement_import_online_enable_banking.model_enable_banking_session
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_session_id
+msgid "Enable Banking Session"
+msgstr "Sesión de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_session_ref
+msgid "Enable Banking Session Ref"
+msgstr "Sesión bancaria de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_state
+msgid "Enable Banking State"
+msgstr "Estado de autorización"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_state_app_id
+msgid "Enable Banking State App"
+msgstr "Aplicación de la autorización"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_state_expiration
+msgid "Enable Banking State Expiration"
+msgstr "Caducidad de la solicitud"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__enable_banking_state_user_id
+msgid "Enable Banking State User"
+msgstr "Usuario que inicia la autorización"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Enable Banking account successfully connected."
+msgstr "La cuenta se ha vinculado correctamente a Enable Banking."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid ""
+"Enable Banking authorization expires on %s. Renew it to continue "
+"synchronization."
+msgstr ""
+"La autorización de Enable Banking caduca el %s. Renuévala para continuar la "
+"sincronización."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/controllers/main.py:0
+msgid "Enable Banking authorization was cancelled or failed."
+msgstr ""
+"Se ha cancelado la autorización o ha fallado la conexión con Enable Banking."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid ""
+"Enable Banking denied access. Check the linked accounts and permissions."
+msgstr ""
+"Enable Banking ha denegado el acceso. Revisa las cuentas vinculadas y los "
+"permisos."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model,name:account_statement_import_online_enable_banking.model_enable_banking_select_bank_line
+msgid "Enable Banking institution"
+msgstr "Entidad de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Enable Banking rate limit reached. Try again later."
+msgstr ""
+"Se ha alcanzado el límite de peticiones de Enable Banking. Inténtalo más "
+"tarde."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Enable Banking rejected the credentials or authorization."
+msgstr "Enable Banking ha rechazado las credenciales o la autorización."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Enable Banking returned HTTP %s."
+msgstr "Enable Banking ha devuelto HTTP %s."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Enable Banking returned a repeated pagination key."
+msgstr "Enable Banking ha repetido una clave de paginación."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Enable Banking synchronization failed: %s"
+msgstr "Ha fallado la sincronización de Enable Banking: %s"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.actions.server,name:account_statement_import_online_enable_banking.ir_cron_enable_banking_expiring_ir_actions_server
+msgid "Enable Banking: Notify expiring authorizations"
+msgstr "Enable Banking: Avisar de autorizaciones próximas a caducar"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/res_company.py:0
+msgid "Enter a contact email and both documents before publishing."
+msgstr "Introduce un correo de contacto y ambos documentos antes de publicar."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__expiration
+msgid "Expiration"
+msgstr "Caducidad"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_online_bank_statement_provider__id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Invalid Enable Banking RSA private key. Install PyJWT, not jwt."
+msgstr ""
+"La clave privada RSA de Enable Banking no es válida. Instala PyJWT, no jwt."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Invalid Enable Banking response."
+msgstr "La respuesta de Enable Banking no es válida."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__write_uid
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__write_uid
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__write_uid
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__write_date
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__write_date
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__write_date
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__line_ids
+msgid "Line"
+msgstr "Línea"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__name
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "No matching session found. Connect to the bank first."
+msgstr ""
+"No se ha encontrado una sesión compatible. Conecta primero con el banco."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "No valid authorization matches this bank account."
+msgstr "No existe una autorización válida para esta cuenta bancaria."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model,name:account_statement_import_online_enable_banking.model_online_bank_statement_provider
+msgid "Online Bank Statement Provider"
+msgstr "Proveedor de extractos bancarios en línea"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "Only an accounting manager can revoke a shared session."
+msgstr ""
+"Solo un responsable de contabilidad puede revocar una sesión compartida."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/res_company.py:0
+msgid "Only an administrator can prepare these documents."
+msgstr "Solo un administrador puede preparar estos documentos."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields.selection,name:account_statement_import_online_enable_banking.selection__enable_banking_session__psu_type__personal
+#: model:ir.model.fields.selection,name:account_statement_import_online_enable_banking.selection__online_bank_statement_provider__enable_banking_psu_type__personal
+msgid "Personal"
+msgstr "Personal"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.res_company_form_enable_banking
+msgid "Prepare drafts"
+msgstr "Preparar borradores"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_privacy_url
+msgid "Privacy URL"
+msgstr "URL de privacidad"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/controllers/legal.py:0
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_privacy
+msgid "Privacy notice"
+msgstr "Política de privacidad"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__private_key
+msgid "Private Key"
+msgstr "Clave privada"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank__provider_id
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__provider_ids
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__psu_type
+msgid "Psu Type"
+msgstr "Tipo de titular"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_publish
+msgid "Publish both documents"
+msgstr "Publicar ambos documentos"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__redirect_url
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_callback_url
+msgid "Redirect URL"
+msgstr "URL de retorno"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__remote_id
+msgid "Remote"
+msgstr "Identificador remoto"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.online_bank_statement_provider_form
+msgid "Reuse Existing Session"
+msgstr "Reutilizar sesión existente"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.enable_banking_application_form
+msgid "Revoke"
+msgstr "Revocar"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.enable_banking_application_form
+msgid "Revoke authorization for all journals using this session?"
+msgstr ""
+"¿Revocar la autorización de todos los diarios que utilizan esta sesión?"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_session__revoked
+msgid "Revoked"
+msgstr "Revocada"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model,name:account_statement_import_online_enable_banking.model_enable_banking_select_bank
+msgid "Select Enable Banking institution"
+msgstr "Seleccionar entidad de Enable Banking"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/wizards/enable_banking_select_bank.py:0
+msgid "Select a bank first."
+msgstr "Selecciona primero un banco."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Select bank"
+msgstr "Seleccionar banco"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_application__session_ids
+msgid "Session"
+msgstr "Sesión"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_terms_url
+msgid "Terms URL"
+msgstr "URL de condiciones de uso"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/controllers/legal.py:0
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_res_company__eb_terms
+msgid "Terms of use"
+msgstr "Condiciones de uso"
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid ""
+"The authorized accounts do not contain a unique match for the journal IBAN."
+msgstr "El IBAN del diario debe coincidir con una única cuenta autorizada."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid ""
+"The new authorization is active. Revoke the previous session from the Enable"
+" Banking control panel."
+msgstr ""
+"La nueva autorización está activa. Revoca la sesión anterior desde el panel "
+"de Enable Banking."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "The selected bank is not available."
+msgstr "El banco seleccionado no está disponible."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/enable_banking_application.py:0
+msgid "The shared Enable Banking session has been revoked."
+msgstr "Se ha revocado la sesión compartida de Enable Banking."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.constraint,message:account_statement_import_online_enable_banking.constraint_enable_banking_application_company_app_unique
+msgid "This application is already configured for this company."
+msgstr "Esta aplicación ya está configurada para esta compañía."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/res_company.py:0
+msgid ""
+"This integration is intended for internal use by %(company)s. Only authorized users may connect bank accounts.\n"
+"\n"
+"The connector retrieves bank transactions for reconciliation in Odoo. Access is read-only and authorization may require renewal.\n"
+"\n"
+"Use the disconnect option or revoke consent through Enable Banking to stop further access. Previously imported records follow the retention policy.\n"
+"\n"
+"[Complete the internal terms of use and support contact details.]"
+msgstr ""
+"Esta integración es de uso interno de %(company)s. Solo los usuarios autorizados pueden conectar cuentas bancarias.\n"
+"\n"
+"El conector obtiene movimientos bancarios para su conciliación en Odoo. El acceso es de solo lectura y puede ser necesario renovar la autorización.\n"
+"\n"
+"Utiliza la opción de desconexión o revoca el consentimiento en Enable Banking para interrumpir el acceso. Los registros ya importados siguen sujetos a la política de conservación.\n"
+"\n"
+"[Completar las condiciones internas de uso y el contacto de soporte.]"
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.constraint,message:account_statement_import_online_enable_banking.constraint_enable_banking_session_remote_unique
+msgid "This session is already registered."
+msgstr "Esta sesión ya está registrada."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Transaction currency differs from the journal currency."
+msgstr "La moneda del movimiento difiere de la moneda del diario."
+
+#. module: account_statement_import_online_enable_banking
+#. odoo-python
+#: code:addons/account_statement_import_online_enable_banking/models/online_bank_statement_provider.py:0
+msgid "Unknown credit/debit indicator."
+msgstr "Indicador de cargo o abono desconocido."
+
+#. module: account_statement_import_online_enable_banking
+#: model:ir.model.fields,field_description:account_statement_import_online_enable_banking.field_enable_banking_select_bank_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: account_statement_import_online_enable_banking
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_enable_banking.public_document
+msgid "· Enable Banking"
+msgstr "· Enable Banking"
