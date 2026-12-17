@@ -9,6 +9,8 @@ from xlrd import xldate_as_datetime
 
 from odoo import api, models
 
+OLE_SIGNATURE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
 
 class AccountStatementImportSheetParser(models.TransientModel):
     _inherit = "account.statement.import.sheet.parser"
@@ -22,6 +24,13 @@ class AccountStatementImportSheetParser(models.TransientModel):
             }
         )
         return mimetype_sheet_type_map
+
+    def _get_sheet_type(self, data_file):
+        sheet_type = super()._get_sheet_type(data_file)
+        if not sheet_type and data_file.startswith(OLE_SIGNATURE):
+            # Odoo only detects OLE files written by Excel, bank exports often are not
+            return "xls"
+        return sheet_type
 
     @api.model
     def parse_header_xls(self, rows, mapping):
