@@ -1,0 +1,1 @@
+odoo-addon-account_reconcile_oca @ git+https://github.com/OCA/account-reconcile.git@refs/pull/1049/head#subdirectory=account_reconcile_oca
