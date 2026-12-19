@@ -1,0 +1,134 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online_satispay
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "-----BEGIN PRIVATE KEY-----"
+msgstr ""
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "API base"
+msgstr "Base API"
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "Enter the Satispay activation code first."
+msgstr "Inserire prima il codice di attivazione Satispay."
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "Generate Keys"
+msgstr "Genera chiavi"
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "Key ID"
+msgstr "ID chiave"
+
+#. module: account_statement_import_online_satispay
+#: model:ir.model,name:account_statement_import_online_satispay.model_online_bank_statement_provider
+msgid "Online Bank Statement Provider"
+msgstr "Fornitore estratto conto bancario online"
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "Private Key"
+msgstr "Chiave privata"
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "Private Key Saved"
+msgstr "Chiave privata salvata"
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "Satispay API call failed: %(path)s: %(error)s"
+msgstr "Chiamata all'API Satispay non riuscita: %(path)s: %(error)s"
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "Satispay API call failed: %(path)s: %(status)s %(message)s"
+msgstr "Chiamata all'API Satispay non riuscita: %(path)s: %(status)s %(message)s"
+
+#. module: account_statement_import_online_satispay
+#: model:ir.model.fields,field_description:account_statement_import_online_satispay.field_online_bank_statement_provider__satispay_activation_code
+msgid "Satispay Activation Code"
+msgstr "Codice di attivazione Satispay"
+
+#. module: account_statement_import_online_satispay
+#: model:ir.model.fields,field_description:account_statement_import_online_satispay.field_online_bank_statement_provider__satispay_private_key
+msgid "Satispay Private Key"
+msgstr "Chiave privata Satispay"
+
+#. module: account_statement_import_online_satispay
+#: model:ir.model.fields,field_description:account_statement_import_online_satispay.field_online_bank_statement_provider__satispay_private_key_set
+msgid "Satispay Private Key Set"
+msgstr "Chiave privata Satispay salvata"
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid "Satispay configuration"
+msgstr "Configurazione Satispay"
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "Satispay did not return a key id."
+msgstr "Satispay non ha restituito un ID chiave."
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "Satispay payment"
+msgstr "Pagamento Satispay"
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "Satispay refund"
+msgstr "Rimborso Satispay"
+
+#. module: account_statement_import_online_satispay
+#. odoo-python
+#: code:addons/account_statement_import_online_satispay/models/online_bank_statement_provider_satispay.py:0
+msgid "The Satispay private key is not a valid PEM key: %(error)s"
+msgstr "La chiave privata Satispay non è una chiave PEM valida: %(error)s"
+
+#. module: account_statement_import_online_satispay
+#: model:ir.model.fields,help:account_statement_import_online_satispay.field_online_bank_statement_provider__satispay_activation_code
+msgid ""
+"The activation code of the shop, generated in the Satispay Dashboard. It can"
+" be used only once: generating the keys consumes it."
+msgstr "Il codice di attivazione del negozio, generato nella Dashboard Satispay. Si può usare una volta sola: la generazione delle chiavi lo consuma."
+
+#. module: account_statement_import_online_satispay
+#: model:ir.model.fields,help:account_statement_import_online_satispay.field_online_bank_statement_provider__satispay_private_key
+msgid ""
+"The private key, in PEM format, whose public key is registered in Satispay. "
+"It is filled in by the key generation; once saved it is not shown again: "
+"paste a new key to replace it."
+msgstr "La chiave privata, in formato PEM, la cui chiave pubblica è registrata in Satispay. La compila la generazione delle chiavi; una volta salvata non viene più mostrata: incollare una nuova chiave per sostituirla."
+
+#. module: account_statement_import_online_satispay
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_satispay.online_bank_statement_provider_form
+msgid ""
+"https://authservices.satispay.com or "
+"https://staging.authservices.satispay.com"
+msgstr ""
