@@ -6,6 +6,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import base64
+import datetime
 
 from odoo.tests.common import TransactionCase
 from odoo.tools.misc import file_path
@@ -43,13 +44,33 @@ class TestQifFile(TransactionCase):
             journal_id=self.journal.id
         ).create({"statement_file": qif_file, "statement_filename": "test_qif.qif"})
         wizard.import_file_button()
-        statement = self.statement_line_model.search(
+        line = self.statement_line_model.search(
             [("payment_ref", "=", "YOUR LOCAL SUPERMARKET")],
             limit=1,
-        ).statement_id
+        )
+        statement = line.statement_id
         self.assertAlmostEqual(statement.balance_end_real, -1896.09, 2)
+        self.assertEqual(line.date, datetime.date(2013, 3, 4))
         line = self.statement_line_model.search(
             [("payment_ref", "=", "Epic Technologies")],
             limit=1,
         )
         self.assertEqual(line.partner_id, self.partner)
+
+    def test_qif_file_dayfirst_import(self):
+        qif_file_path = file_path(
+            "account_statement_import_qif/tests/test_dayfirst.qif"
+        )
+        qif_file = base64.b64encode(open(qif_file_path, "rb").read())
+        self.journal.qif_date_format = "dayfirst"
+        wizard = self.statement_import_model.with_context(
+            journal_id=self.journal.id
+        ).create(
+            {"statement_file": qif_file, "statement_filename": "test_dayfirst.qif"}
+        )
+        wizard.import_file_button()
+        date = self.statement_line_model.search(
+            [("payment_ref", "=", "YOUR LOCAL SUPERMARKET")],
+            limit=1,
+        ).date
+        self.assertEqual(date, datetime.date(2013, 4, 3))

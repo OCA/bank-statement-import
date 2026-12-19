@@ -32,6 +32,9 @@ class AccountStatementImport(models.TransientModel):
             header = header.split(":")[1]
         except Exception as e:
             raise UserError(self.env._("Could not decipher the QIF file.")) from e
+
+        journal = self.env["account.journal"].browse(self.env.context.get("journal_id"))
+        dayfirst = bool(journal and journal.qif_date_format == "dayfirst")
         transactions = []
         vals_line = {}
         total = 0
@@ -43,7 +46,7 @@ class AccountStatementImport(models.TransientModel):
                     continue
                 if line[0] == "D":  # date of transaction
                     vals_line["date"] = dateutil.parser.parse(
-                        line[1:], fuzzy=True
+                        line[1:], fuzzy=True, dayfirst=dayfirst
                     ).date()
                 elif line[0] == "T":  # Total amount
                     total += float(line[1:].replace(",", ""))
@@ -79,7 +82,6 @@ class AccountStatementImport(models.TransientModel):
         vals_bank_statement.update(
             {"balance_end_real": total, "transactions": transactions}
         )
-        journal = self.env["account.journal"].browse(self.env.context.get("journal_id"))
         return journal.currency_id.name, None, [vals_bank_statement]
 
     def _complete_stmts_vals(self, stmt_vals, journal_id, account_number):
