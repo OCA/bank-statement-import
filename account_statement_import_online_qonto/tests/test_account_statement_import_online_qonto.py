@@ -1,13 +1,16 @@
 # Copyright 2020 Florent de Labarre
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import json
 from datetime import datetime
 from unittest import mock
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 _module_ns = "odoo.addons.account_statement_import_online_qonto"
+_requests_get = _module_ns + ".models.online_bank_statement_provider_qonto.requests.get"
 _provider_class = (
     _module_ns
     + ".models.online_bank_statement_provider_qonto"
@@ -132,3 +135,39 @@ class TestAccountStatementImportOnlineQonto(TransactionCase):
             )
 
         self.assertEqual(len(lines), 2)
+
+    def test_qonto_bank_account_ids(self):
+        self.provider.write({"username": "login", "password": "key"})
+        response = mock.Mock(
+            status_code=200,
+            text=json.dumps(
+                {
+                    "organization": {
+                        "bank_accounts": [
+                            {
+                                "id": "018f71db-c635-78b5-b90a-ea05de98c2bf",
+                                "iban": "FR02 1450 8000 3022 4536 2775 K46",
+                            }
+                        ]
+                    }
+                }
+            ),
+        )
+        with mock.patch(_requests_get, return_value=response) as get:
+            res = self.provider._qonto_get_bank_account_ids()
+        get.assert_called_once_with(
+            "https://thirdparty.qonto.com/v2/organization",
+            headers={"Authorization": "login:key"},
+            timeout=10,
+        )
+        self.assertEqual(
+            res,
+            {"FR0214508000302245362775K46": "018f71db-c635-78b5-b90a-ea05de98c2bf"},
+        )
+
+    def test_qonto_bank_account_ids_error(self):
+        self.provider.write({"username": "login", "password": "key"})
+        response = mock.Mock(status_code=401, text="Unauthorized")
+        with mock.patch(_requests_get, return_value=response):
+            with self.assertRaisesRegex(UserError, "401"):
+                self.provider._qonto_get_bank_account_ids()
