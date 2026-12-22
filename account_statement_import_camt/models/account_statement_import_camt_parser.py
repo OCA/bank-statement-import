@@ -54,6 +54,33 @@ class AccountStatementImportCamtParser(models.AbstractModel):
                 obj[attr_name] = attr_value
                 break
 
+    def parse_referred_documents(self, ns, node):
+        """Describe the documents settled by a TxDtls node, one item per Strd.
+
+        A Strd can hold several documents but only one amount, so the documents
+        that share an amount are kept together.
+        """
+        namespaces = {"ns": ns}
+        result = []
+        for strd_node in node.xpath("./ns:RmtInf/ns:Strd", namespaces=namespaces):
+            numbers = strd_node.xpath(
+                "./ns:RfrdDocInf/ns:Nb/text()", namespaces=namespaces
+            )
+            if not numbers:
+                continue
+            description = ", ".join(numbers)
+            amount_node = strd_node.xpath(
+                "./ns:RfrdDocAmt/ns:RmtdAmt|./ns:RfrdDocAmt/ns:CdtNoteAmt",
+                namespaces=namespaces,
+            )
+            if amount_node:
+                amount = amount_node[0].text
+                if etree.QName(amount_node[0]).localname == "CdtNoteAmt":
+                    amount = f"-{amount}"
+                description += f": {amount} {amount_node[0].get('Ccy', '')}"
+            result.append(description.strip())
+        return result
+
     def parse_transaction_details(self, ns, node, transaction):
         """Parse TxDtls node."""
         _ = self.env._
@@ -63,6 +90,7 @@ class AccountStatementImportCamtParser(models.AbstractModel):
             node,
             [
                 "./ns:RmtInf/ns:Ustrd|./ns:RtrInf/ns:AddtlInf",
+                "./ns:RmtInf/ns:Strd/ns:RfrdDocInf/ns:Nb",
                 "./ns:AddtlNtryInf",
                 "./ns:Refs/ns:InstrId",
             ],
@@ -87,6 +115,11 @@ class AccountStatementImportCamtParser(models.AbstractModel):
             f"{_('Structured Reference')} (RmtInf/Strd/CdtrRefInf/Ref)",
             join_str=" ",
         )
+        referred_documents = self.parse_referred_documents(ns, node)
+        if referred_documents:
+            transaction["narration"][
+                f"{_('Referred Documents')} (RmtInf/Strd/RfrdDocInf)"
+            ] = " | ".join(referred_documents)
         self.add_value_from_node(
             ns,
             node,
