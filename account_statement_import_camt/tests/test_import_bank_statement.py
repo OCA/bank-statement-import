@@ -95,6 +95,143 @@ class TestParser(TestParserCommon):
     def test_parse_no_ntry(self):
         self._do_parse_test("test-camt053-no-ntry", "golden-camt053-no-ntry.pydata")
 
+    def _parse_remittance(self, remittance):
+        """Parse a statement with one transaction that has the given RmtInf"""
+        return self._parse_batch(remittance)[0]
+
+    def _parse_batch(self, *remittances):
+        """Parse a statement with one entry that has a transaction per RmtInf"""
+        details = "".join(
+            f"""
+                      <TxDtls>
+                        <Refs><InstrId>INSTRUCTION</InstrId></Refs>
+                        <RmtInf>{remittance}</RmtInf>
+                      </TxDtls>
+            """
+            for remittance in remittances
+        )
+        statement = f"""
+            <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+              <BkToCstmrStmt>
+                <GrpHdr><MsgId>TEST</MsgId></GrpHdr>
+                <Stmt>
+                  <Id>TEST</Id>
+                  <Ntry>
+                    <Amt Ccy="EUR">300.00</Amt>
+                    <CdtDbtInd>CRDT</CdtDbtInd>
+                    <BookgDt><Dt>2026-02-01</Dt></BookgDt>
+                    <NtryDtls>{details}</NtryDtls>
+                  </Ntry>
+                </Stmt>
+              </BkToCstmrStmt>
+            </Document>
+        """
+        _currency, _account, statements = self.parser.parse(statement.encode())
+        return statements[0]["transactions"]
+
+    def test_parse_referred_documents(self):
+        """The number and amount of each settled invoice are kept"""
+        transaction = self._parse_remittance(
+            """
+            <Strd>
+              <RfrdDocInf><Nb>INV/2026/00002</Nb></RfrdDocInf>
+              <RfrdDocAmt><RmtdAmt Ccy="EUR">100.00</RmtdAmt></RfrdDocAmt>
+            </Strd>
+            <Strd>
+              <RfrdDocInf><Nb>INV/2026/00003</Nb></RfrdDocInf>
+              <RfrdDocAmt>
+                <DuePyblAmt Ccy="EUR">250.50</DuePyblAmt>
+                <RmtdAmt Ccy="EUR">220.00</RmtdAmt>
+              </RfrdDocAmt>
+            </Strd>
+            <Strd>
+              <RfrdDocInf><Nb>RINV/2026/00001</Nb></RfrdDocInf>
+              <RfrdDocAmt><CdtNoteAmt Ccy="EUR">20.00</CdtNoteAmt></RfrdDocAmt>
+            </Strd>
+            """
+        )
+        self.assertEqual(
+            transaction["payment_ref"],
+            "INV/2026/00002\nINV/2026/00003\nRINV/2026/00001",
+        )
+        self.assertIn(
+            "Referred Documents (RmtInf/Strd/RfrdDocInf): "
+            "INV/2026/00002: 100.00 EUR | INV/2026/00003: 220.00 EUR | "
+            "RINV/2026/00001: -20.00 EUR",
+            transaction["narration"],
+        )
+
+    def test_parse_referred_documents_shared_or_missing_amount(self):
+        """An amount is never attributed to a single document by guessing"""
+        transaction = self._parse_remittance(
+            """
+            <Strd>
+              <RfrdDocInf><Nb>INV/1</Nb></RfrdDocInf>
+              <RfrdDocInf><Nb>INV/2</Nb></RfrdDocInf>
+              <RfrdDocAmt><RmtdAmt Ccy="EUR">300.00</RmtdAmt></RfrdDocAmt>
+            </Strd>
+            <Strd><RfrdDocInf><Nb>INV/3</Nb></RfrdDocInf></Strd>
+            """
+        )
+        self.assertIn("INV/1, INV/2: 300.00 EUR | INV/3", transaction["narration"])
+
+    def test_parse_referred_documents_remitted_and_credit_note_amount(self):
+        """The remitted amount is preferred, although it comes last in the schema"""
+        transaction = self._parse_remittance(
+            """
+            <Strd>
+              <RfrdDocInf><Nb>INV/1</Nb></RfrdDocInf>
+              <RfrdDocAmt>
+                <DuePyblAmt Ccy="EUR">250.00</DuePyblAmt>
+                <CdtNoteAmt Ccy="EUR">20.00</CdtNoteAmt>
+                <RmtdAmt Ccy="EUR">230.00</RmtdAmt>
+              </RfrdDocAmt>
+            </Strd>
+            """
+        )
+        self.assertIn("INV/1: 230.00 EUR", transaction["narration"])
+
+    def test_parse_referred_documents_batch(self):
+        """The documents of a payment are not shown in the next one"""
+        first, second = self._parse_batch(
+            """
+            <Strd>
+              <RfrdDocInf><Nb>INV/1</Nb></RfrdDocInf>
+              <RfrdDocAmt><RmtdAmt Ccy="EUR">100.00</RmtdAmt></RfrdDocAmt>
+            </Strd>
+            """,
+            "<Strd><CdtrRefInf><Ref>RF18539007547034</Ref></CdtrRefInf></Strd>",
+        )
+        self.assertIn("INV/1: 100.00 EUR", first["narration"])
+        self.assertNotIn("INV/1", second["narration"])
+
+    def test_parse_referred_documents_empty_number(self):
+        """A document with an empty number does not block the import"""
+        transaction = self._parse_remittance(
+            "<Strd><RfrdDocInf><Nb/></RfrdDocInf></Strd>"
+        )
+        self.assertEqual(transaction["payment_ref"], "INSTRUCTION")
+        self.assertNotIn("Referred Documents", transaction["narration"])
+
+    def test_parse_referred_documents_keep_unstructured_label(self):
+        """The unstructured text is still preferred as label"""
+        transaction = self._parse_remittance(
+            """
+            <Ustrd>Payment of February</Ustrd>
+            <Strd><RfrdDocInf><Nb>INV/2026/00002</Nb></RfrdDocInf></Strd>
+            """
+        )
+        self.assertEqual(transaction["payment_ref"], "Payment of February")
+        self.assertIn("INV/2026/00002", transaction["narration"])
+
+    def test_parse_without_referred_documents(self):
+        """Other transactions do not change"""
+        transaction = self._parse_remittance(
+            "<Strd><CdtrRefInf><Ref>RF18539007547034</Ref></CdtrRefInf></Strd>"
+        )
+        self.assertEqual(transaction["payment_ref"], "INSTRUCTION")
+        self.assertNotIn("Referred Documents", transaction["narration"])
+
 
 class TestImport(TransactionCase):
     """Run test to import camt import."""
