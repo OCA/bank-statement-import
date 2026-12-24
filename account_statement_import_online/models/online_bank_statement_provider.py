@@ -326,14 +326,51 @@ class OnlineBankStatementProvider(models.Model):
             ],
             limit=1,
         )
+        old_end = statement.balance_end_real
+        # A close that does not match the lines was entered by hand: keep it.
+        keep_end = statement and statement.currency_id.compare_amounts(
+            old_end, statement.balance_end
+        )
         if not statement:
             statement_values["journal_id"] = self.journal_id.id
             statement = AccountBankStatement.with_context(
                 journal_id=self.journal_id.id,
             ).create(statement_values)
+            old_end = statement.balance_start
         else:
             statement.write(statement_values)
+        if "balance_end_real" not in statement_values:
+            # Core computes this from balance_start alone, so it latches at
+            # create() and never follows lines added by a later pull.
+            statement.balance_end_real = old_end if keep_end else statement.balance_end
+        self._rechain_later_statements(statement, old_end)
         return statement
+
+    def _rechain_later_statements(self, statement, old_end):
+        """Carry a changed close into the later statements that opened on the old one.
+
+        Core sets balance_start only at create(). Stop at a balance that does not
+        follow from the lines before it: it was entered by hand or by the bank.
+        """
+        currency = statement.currency_id
+        if not currency.compare_amounts(statement.balance_end_real, old_end):
+            return
+        later_statements = self.env["account.bank.statement"].search(
+            [
+                ("journal_id", "=", self.journal_id.id),
+                ("first_line_index", ">", statement.first_line_index),
+            ],
+            order="first_line_index",
+        )
+        new_end = statement.balance_end_real
+        for later in later_statements:
+            if currency.compare_amounts(
+                later.balance_start, old_end
+            ) or currency.compare_amounts(later.balance_end_real, later.balance_end):
+                break
+            old_end = later.balance_end_real
+            later.balance_start = new_end
+            new_end = later.balance_end_real = later.balance_end
 
     def _online_create_statement_lines(self, statement_values):
         AccountBankStatementLine = self.env["account.bank.statement.line"]
