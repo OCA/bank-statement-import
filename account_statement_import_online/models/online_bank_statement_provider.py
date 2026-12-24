@@ -74,6 +74,14 @@ class OnlineBankStatementProvider(models.Model):
         compute="_compute_update_schedule",
     )
     last_successful_run = fields.Datetime(string="Last successful pull")
+    lookback_days = fields.Integer(
+        default=0,
+        help=(
+            "Re-pull this many days before the last successful pull, so a"
+            " transaction the bank publishes after its window was pulled is"
+            " not missed. Lines without a unique import ID are imported again."
+        ),
+    )
     next_run = fields.Datetime(
         string="Next scheduled pull",
         default=fields.Datetime.now,
@@ -106,6 +114,9 @@ class OnlineBankStatementProvider(models.Model):
     _valid_interval_number = models.Constraint(
         "CHECK(interval_number > 0)",
         "Scheduled update interval must be greater than zero!",
+    )
+    _valid_lookback_days = models.Constraint(
+        "CHECK(lookback_days >= 0)", "Lookback days cannot be negative!"
     )
 
     @api.model_create_multi
@@ -540,6 +551,8 @@ class OnlineBankStatementProvider(models.Model):
                     if provider.last_successful_run
                     else (provider.next_run - provider._get_next_run_period())
                 )
+                if provider.lookback_days:
+                    date_since -= relativedelta(days=provider.lookback_days)
                 date_until = provider.next_run
                 provider._pull(date_since, date_until)
         _logger.info(self.env._("Scheduled pull of online bank statements complete."))
