@@ -269,6 +269,98 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         self.assertTrue(statements[1].balance_start)
 
     @freeze_time("2026-08-29 12:00:00")
+    def test_pull_no_balance_end_real_follows_lines(self):
+        """Without a provider balance, the declared close must follow the lines."""
+        self.provider.statement_creation_mode = "monthly"
+        provider_context = {
+            "step": {"hours": 24},
+            "override_date_since": fields.Datetime.to_datetime("2020-01-01"),
+            "amount": 1.0,
+            "balance_start": 0,
+            "balance": False,
+        }
+        self.provider.with_context(
+            **provider_context,
+            override_date_until=fields.Datetime.to_datetime("2020-01-31"),
+        )._pull(
+            fields.Datetime.to_datetime("2020-01-01"),
+            fields.Datetime.to_datetime("2020-01-31"),
+        )
+        statements = self._getExpectedStatements(1)
+        self.assertEqual(statements[0].balance_end_real, 30.0)
+
+        # A line lands in a window already written.
+        self.provider.with_context(
+            **provider_context,
+            override_date_until=fields.Datetime.to_datetime("2020-02-15"),
+        )._pull(
+            fields.Datetime.to_datetime("2020-01-01"),
+            fields.Datetime.to_datetime("2020-02-29"),
+        )
+        statements = self._getExpectedStatements(2)
+        self.assertEqual(statements[0].balance_end_real, 31.0)
+        self.assertEqual(
+            statements[0].balance_end_real,
+            statements[0].balance_start + sum(statements[0].line_ids.mapped("amount")),
+        )
+        # The next window must open on the corrected figure.
+        self.assertEqual(statements[1].balance_start, 31.0)
+
+    def _pull_days(self, since, until, hours=24):
+        since = fields.Datetime.to_datetime(since)
+        until = fields.Datetime.to_datetime(until)
+        self.provider.with_context(
+            step={"hours": hours},
+            override_date_since=since,
+            override_date_until=until,
+            amount=1.0,
+            balance=False,
+        )._pull(since, until)
+
+    def test_pull_late_line_rechains_later_statements(self):
+        """A line added to an old statement moves every later one."""
+        self._pull_days("2020-01-01", "2020-01-04")
+        statements = self._getExpectedStatements(3)
+        self.assertEqual(statements.mapped("balance_start"), [0.0, 1.0, 2.0])
+
+        # Only the first day is pulled again, now with a second line.
+        self._pull_days("2020-01-01", "2020-01-02", hours=12)
+        self.assertEqual(statements.mapped("balance_start"), [0.0, 2.0, 3.0])
+        self.assertEqual(statements.mapped("balance_end_real"), [2.0, 3.0, 4.0])
+        self.assertFalse(any(statements.mapped("problem_description")))
+
+    def test_pull_new_statement_between_rechains_later_statements(self):
+        """A statement created before an existing one moves it."""
+        self._pull_days("2020-01-01", "2020-01-02")
+        self._pull_days("2020-01-03", "2020-01-04")
+        self._pull_days("2020-01-02", "2020-01-03")
+        statements = self._getExpectedStatements(3)
+        self.assertEqual(statements.mapped("balance_start"), [0.0, 1.0, 2.0])
+        self.assertFalse(any(statements.mapped("problem_description")))
+
+    def test_pull_late_line_keeps_manual_balance(self):
+        """A balance entered by hand is not overwritten, nor are those after it."""
+        self._pull_days("2020-01-01", "2020-01-04")
+        statements = self._getExpectedStatements(3)
+        statements[1].balance_end_real = 50.0
+        self._pull_days("2020-01-01", "2020-01-02", hours=12)
+        self.assertEqual(statements.mapped("balance_start"), [0.0, 1.0, 2.0])
+        self.assertEqual(statements[1].balance_end_real, 50.0)
+
+    def test_pull_late_line_keeps_manual_balance_same_statement(self):
+        """A balance entered by hand is kept on the statement that gets the line."""
+        self._pull_days("2020-01-01", "2020-01-04")
+        statements = self._getExpectedStatements(3)
+        statements[0].balance_end_real = 50.0
+        self._pull_days("2020-01-01", "2020-01-02", hours=12)
+        self.assertEqual(statements[0].balance_end_real, 50.0)
+        self.assertEqual(statements.mapped("balance_start"), [0.0, 1.0, 2.0])
+
+        statements[1].balance_end_real = 60.0
+        self._pull_days("2020-01-02", "2020-01-03", hours=12)
+        self.assertEqual(statements[1].balance_end_real, 60.0)
+
+    @freeze_time("2026-08-29 12:00:00")
     def test_wizard(self):
         now = fields.Datetime.now()
         vals = {
