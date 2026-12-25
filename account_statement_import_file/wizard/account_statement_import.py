@@ -223,7 +223,7 @@ class AccountStatementImport(models.TransientModel):
         else:
             sanitized_account_number = sanitize_account_number(account_number)
 
-            journal = journal_obj.search(
+            journals = journal_obj.search(
                 [
                     ("type", "=", "bank"),
                     (
@@ -233,10 +233,14 @@ class AccountStatementImport(models.TransientModel):
                     ),
                 ],
             )
-            if len(journal) > 1:
-                journal = journal.filtered(
+            # Several journals can share the account number, one per currency.
+            # Without a match, keep the first one: its currency is checked below.
+            journal = (
+                journals.filtered(
                     lambda j: (j.currency_id or company.currency_id) == currency
-                )[:1]
+                )
+                or journals
+            )[:1]
             ctx_journal_id = self.env.context.get("journal_id")
             if journal and ctx_journal_id and journal.id != ctx_journal_id:
                 ctx_journal = journal_obj.browse(ctx_journal_id)
