@@ -10,7 +10,9 @@
     "installable": True,
     "depends": ["account_statement_import_online"],
     "data": [
+        "security/ir.model.access.csv",
         "views/online_bank_statement_provider.xml",
+        "wizards/plaid_account_select_line_views.xml",
     ],
     "assets": {
         "web.assets_backend": [

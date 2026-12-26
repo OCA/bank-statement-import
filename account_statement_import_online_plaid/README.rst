@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 =================================
 Online Bank Statements: plaid.com
 =================================
@@ -17,7 +13,7 @@ Online Bank Statements: plaid.com
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fbank--statement--import-lightgray.png?logo=github
@@ -108,6 +104,19 @@ follows:
 
 Check also ``account_bank_statement_import_online`` configuration
 instructions for more information.
+
+Account of the journal
+----------------------
+
+A link with Plaid covers every account picked in the Plaid window, so a
+bank linked with its checking account and its credit card answers with
+the transactions of both.
+
+Each provider keeps the *Plaid Account* its journal imports. It is set
+on its own when the link covers a single account. Otherwise click on
+**Select Plaid Account** on the provider and pick it from the list of
+accounts of the link. Left empty, the transactions of all the accounts
+are imported in the journal.
 
 .. |Plaid Keys Dashboard| image:: https://raw.githubusercontent.com/OCA/bank-statement-import/18.0/account_statement_import_online_plaid/static/description/plaid_keys.png
 

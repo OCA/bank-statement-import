@@ -189,6 +189,82 @@ class TestAccountStatementImportOnlinePlaid(common.TransactionCase):
         self.assertEqual(lines[0].amount, -500.0)
         self.assertEqual(lines[1].amount, -30.0)
 
+    def _plaid_accounts(self, *accounts):
+        return MagicMock(
+            to_dict=lambda: {
+                "accounts": [
+                    {
+                        "account_id": account_id,
+                        "name": name,
+                        "mask": mask,
+                        "type": account_type,
+                        "subtype": subtype,
+                    }
+                    for account_id, name, mask, account_type, subtype in accounts
+                ]
+            }
+        )
+
+    CHECKING = ("acc_checking", "Plaid Checking", "0000", "depository", "checking")
+    CARD = ("acc_card", "Plaid Credit Card", "3333", "credit", "credit card")
+
+    @patch("plaid.api.plaid_api.PlaidApi.transactions_get")
+    def test_pull_asks_plaid_for_the_account_of_the_provider(self, transactions_get):
+        transactions_get.return_value = {
+            "transactions": TRANSACTIONS,
+            "total_transactions": len(TRANSACTIONS),
+        }
+        self.provider.plaid_account_id = "acc_checking"
+        self.provider._pull(
+            datetime.datetime(2024, 5, 1), datetime.datetime(2024, 5, 31)
+        )
+        options = transactions_get.call_args.args[0].options.to_dict()
+        self.assertEqual(options["account_ids"], ["acc_checking"])
+
+    @patch("plaid.api.plaid_api.PlaidApi.transactions_get")
+    def test_pull_without_account_asks_for_all(self, transactions_get):
+        transactions_get.return_value = {
+            "transactions": TRANSACTIONS,
+            "total_transactions": len(TRANSACTIONS),
+        }
+        self.provider._pull(
+            datetime.datetime(2024, 5, 1), datetime.datetime(2024, 5, 31)
+        )
+        options = transactions_get.call_args.args[0].options.to_dict()
+        self.assertNotIn("account_ids", options)
+
+    @patch("plaid.api.plaid_api.PlaidApi.accounts_get")
+    @patch("plaid.api.plaid_api.PlaidApi.item_public_token_exchange")
+    def test_link_with_one_account_keeps_it(self, token_exchange, accounts_get):
+        token_exchange.return_value = {"access_token": "new_access_token"}
+        accounts_get.return_value = self._plaid_accounts(self.CHECKING)
+        self.provider.plaid_create_access_token("public_token", self.provider.id)
+        self.assertEqual(self.provider.plaid_access_token, "new_access_token")
+        self.assertEqual(self.provider.plaid_account_id, "acc_checking")
+
+    @patch("plaid.api.plaid_api.PlaidApi.accounts_get")
+    @patch("plaid.api.plaid_api.PlaidApi.item_public_token_exchange")
+    def test_link_with_several_accounts_keeps_the_current_one(
+        self, token_exchange, accounts_get
+    ):
+        # A pull with the account of a previous link fails on Plaid's side,
+        # which is better than silently importing every account.
+        token_exchange.return_value = {"access_token": "new_access_token"}
+        accounts_get.return_value = self._plaid_accounts(self.CHECKING, self.CARD)
+        self.provider.plaid_account_id = "acc_of_the_previous_link"
+        self.provider.plaid_create_access_token("public_token", self.provider.id)
+        self.assertEqual(self.provider.plaid_account_id, "acc_of_the_previous_link")
+
+    @patch("plaid.api.plaid_api.PlaidApi.accounts_get")
+    def test_select_account(self, accounts_get):
+        accounts_get.return_value = self._plaid_accounts(self.CHECKING, self.CARD)
+        action = self.provider.action_select_plaid_account()
+        lines = self.env[action["res_model"]].search(action["domain"])
+        self.assertEqual(lines.mapped("plaid_account_id"), ["acc_checking", "acc_card"])
+        self.assertEqual(lines[1].display_name, "Plaid Credit Card ••3333")
+        lines[1].action_select()
+        self.assertEqual(self.provider.plaid_account_id, "acc_card")
+
     def test_get_services(self):
         services = self.provider._get_available_services()
         self.assertTrue(services)

@@ -138,3 +138,77 @@ class TestPlaidInterface(common.TransactionCase):
             start_date,
             end_date,
         )
+
+    @patch("plaid.api.plaid_api.PlaidApi.transactions_get")
+    def test_get_transactions_of_one_account(self, transactions_get):
+        interface_model = self.env["plaid.interface"]
+        client = interface_model._client("client_id", "secret", "sandbox")
+        transactions_get.return_value = {
+            "transactions": TRANSACTIONS,
+            "total_transactions": len(TRANSACTIONS),
+        }
+        end_date = datetime.datetime.now()
+        start_date = end_date - relativedelta(months=1)
+        interface_model._get_transactions(
+            client, "isaccesstoken", start_date, end_date, account_id="acc_checking"
+        )
+        options = transactions_get.call_args.args[0].options.to_dict()
+        self.assertEqual(options["account_ids"], ["acc_checking"])
+
+    @patch("plaid.api.plaid_api.PlaidApi.transactions_get")
+    def test_get_transactions_without_account_asks_for_all(self, transactions_get):
+        interface_model = self.env["plaid.interface"]
+        client = interface_model._client("client_id", "secret", "sandbox")
+        transactions_get.return_value = {
+            "transactions": TRANSACTIONS,
+            "total_transactions": len(TRANSACTIONS),
+        }
+        end_date = datetime.datetime.now()
+        start_date = end_date - relativedelta(months=1)
+        interface_model._get_transactions(client, "isaccesstoken", start_date, end_date)
+        options = transactions_get.call_args.args[0].options.to_dict()
+        self.assertNotIn("account_ids", options)
+
+    @patch("plaid.api.plaid_api.PlaidApi.accounts_get")
+    def test_get_accounts(self, accounts_get):
+        interface_model = self.env["plaid.interface"]
+        client = interface_model._client("client_id", "secret", "sandbox")
+        accounts_get.return_value = MagicMock(
+            to_dict=lambda: {
+                "accounts": [
+                    {
+                        "account_id": "acc_checking",
+                        "name": "Plaid Checking",
+                        "mask": "0000",
+                        "type": "depository",
+                        "subtype": "checking",
+                        "balances": {"current": 110.0},
+                    }
+                ]
+            }
+        )
+        self.assertEqual(
+            interface_model._get_accounts(client, "isaccesstoken"),
+            [
+                {
+                    "account_id": "acc_checking",
+                    "name": "Plaid Checking",
+                    "mask": "0000",
+                    "type": "depository",
+                    "subtype": "checking",
+                }
+            ],
+        )
+
+    @patch(
+        "plaid.api.plaid_api.PlaidApi.accounts_get",
+        side_effect=plaid.ApiException(
+            "INVALID_ACCESS_TOKEN", "This access token is invalid"
+        ),
+    )
+    def test_get_accounts_error(self, accounts_get):
+        interface_model = self.env["plaid.interface"]
+        client = interface_model._client("client_id", "secret", "sandbox")
+        self.assertRaises(
+            ValidationError, interface_model._get_accounts, client, "isaccesstoken"
+        )
