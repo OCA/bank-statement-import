@@ -94,6 +94,23 @@ class TestAccountStatementImportFile(common.TransactionCase):
                 "2222222222", self.eur_currency
             )
 
+    def test_match_journal_multi_currency(self):
+        # Two journals share the same account number, one per currency
+        company_currency = self.env.company.currency_id
+        currencies = self.env.ref("base.EUR") + self.env.ref("base.USD")
+        other_currency = (currencies - company_currency)[:1]
+        other_currency.active = True
+        self.journal_2.currency_id = other_currency
+        wizard = self.import_wizard.with_context(journal_id=False)
+        for journal, currency in (
+            (self.journal_1, company_currency),
+            (self.journal_2, other_currency),
+        ):
+            self.assertEqual(wizard._match_journal("1111111111", currency), journal)
+        # No journal in the currency of the file
+        with self.assertRaisesRegex(UserError, "currency of the bank statement"):
+            wizard._match_journal("1111111111", self.env.ref("base.GBP"))
+
     def test_import_single_statement(self):
         import_wizard = self.import_wizard
         # ERROR: The parsing of the statement file returned an invalid result.
