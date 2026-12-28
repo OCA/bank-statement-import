@@ -47,6 +47,16 @@ class CamtParser(models.AbstractModel):
             ) from None
         return isr[start:end].lstrip("0")
 
+    def parse_statement(self, ns, node):
+        """A camt.054 notification has no balances: compute the closing
+        balance from its entries. Keep the one reported by the bank otherwise."""
+        result = super().parse_statement(ns, node)
+        if not node.xpath("./ns:Bal", namespaces={"ns": ns}):
+            result["balance_end_real"] = result["balance_start"] + sum(
+                transaction["amount"] for transaction in result["transactions"]
+            )
+        return result
+
     def parse_transaction_details(self, ns, node, transaction):
         """Put ESR in label and add aditional information to label
         if no esr is available

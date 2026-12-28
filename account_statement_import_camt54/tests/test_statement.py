@@ -71,3 +71,23 @@ class TestGenerateBankStatement(TransactionCase):
         lines = self._load_statement()
         self.assertEqual(len(lines), 1)
         self.assertAlmostEqual(sum(lines.mapped("amount")), 5.0)
+        # A camt.054 has no balances: the closing balance comes from the entries
+        self.assertTrue(lines.statement_id.is_complete)
+
+    def test_camt053_keeps_reported_closing_balance(self):
+        """The entries of this sample do not add up to its closing balance"""
+        testfile = file_path("account_statement_import_camt/tests/samples/test-camt053")
+        with open(testfile, "rb") as datafile:
+            result = (
+                self.env["account.statement.import"]
+                .create(
+                    {
+                        "statement_filename": "test import",
+                        "statement_file": base64.b64encode(datafile.read()),
+                    }
+                )
+                ._import_file()
+            )
+        statement = self.env["account.bank.statement"].browse(result["statement_ids"])
+        self.assertEqual(statement.balance_end_real, 15121.12)
+        self.assertFalse(statement.is_complete)

@@ -32,8 +32,6 @@ class AccountStatementImport(models.TransientModel):
                     }
                 )
                 statement.balance_end_real = statement.balance_start
-            else:
-                statement.balance_end_real = statement.balance_start + amount
         return res
 
     def _complete_stmts_vals(self, stmts_vals, journal, account_number):
