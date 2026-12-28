@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Luca Orioli <lucaorioli@gmail.com>
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record model="ir.ui.view" id="online_bank_statement_provider_form">
+        <field name="name">online.bank.statement.provider.form</field>
+        <field name="model">online.bank.statement.provider</field>
+        <field
+            name="inherit_id"
+            ref="account_statement_import_online.online_bank_statement_provider_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='main']" position="after">
+                <group
+                    name="satispay"
+                    string="Satispay configuration"
+                    invisible="service != 'satispay'"
+                >
+                    <field
+                        name="api_base"
+                        string="API base"
+                        placeholder="https://authservices.satispay.com or https://staging.authservices.satispay.com"
+                        groups="base.group_no_one"
+                    />
+                    <field name="satispay_activation_code" />
+                    <button
+                        name="action_satispay_generate_keys"
+                        type="object"
+                        string="Generate Keys"
+                        class="btn-secondary"
+                        colspan="2"
+                        invisible="not satispay_activation_code"
+                    />
+                    <field name="username" string="Key ID" />
+                    <field
+                        name="satispay_private_key"
+                        string="Private Key"
+                        placeholder="-----BEGIN PRIVATE KEY-----"
+                        groups="base.group_system"
+                    />
+                    <field
+                        name="satispay_private_key_set"
+                        string="Private Key Saved"
+                        groups="base.group_system"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
