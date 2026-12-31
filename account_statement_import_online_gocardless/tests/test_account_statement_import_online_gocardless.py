@@ -126,6 +126,7 @@ class TestAccountBankAccountStatementImportOnlineGocardless(common.TransactionCa
         vals = {
             "date_since": "2020-10-30",
             "date_until": "2020-11-11",
+            "one_fetch": False,
         }
         wizard = (
             self.env["online.bank.statement.pull.wizard"]
@@ -135,8 +136,35 @@ class TestAccountBankAccountStatementImportOnlineGocardless(common.TransactionCa
             )
             .create(vals)
         )
-        with self.mock_transaction():
+        with self.mock_transaction() as mock:
             wizard.action_pull()
+            self.assertEqual(mock.call_count, 2)
+
+        statements = self.env["account.bank.statement"].search(
+            [("journal_id", "=", self.journal.id)]
+        )
+        self.assertEqual(len(statements), 2)
+        lines = statements.line_ids.sorted(lambda x: x.date)
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(lines.mapped("amount"), [45.0, -15.0])
+
+    def test_mocked_gocardless_with_one_fetch(self):
+        vals = {
+            "date_since": "2020-10-30",
+            "date_until": "2020-11-11",
+            "one_fetch": True,
+        }
+        wizard = (
+            self.env["online.bank.statement.pull.wizard"]
+            .with_context(
+                active_model="account.journal",
+                active_id=self.journal.id,
+            )
+            .create(vals)
+        )
+        with self.mock_transaction() as mock:
+            wizard.action_pull()
+            self.assertEqual(mock.call_count, 1)
         statements = self.env["account.bank.statement"].search(
             [("journal_id", "=", self.journal.id)]
         )

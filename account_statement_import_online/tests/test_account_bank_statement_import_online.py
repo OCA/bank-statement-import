@@ -209,6 +209,24 @@ class TestAccountBankAccountStatementImportOnline(common.TransactionCase):
         wizard.action_pull()
         self._getExpectedStatements(1)
 
+    def test_wizard_with_one_fetch(self):
+        vals = {
+            "date_since": date(2021, 8, 10),
+            "date_until": date(2021, 8, 13),
+            "one_fetch": True,
+        }
+        wizard = self.OnlineBankStatementPullWizard.with_context(
+            active_model=self.provider._name, active_id=self.provider.id
+        ).create(vals)
+        with mock.patch(mock_obtain_statement_data) as mock_data:
+            mock_data.return_value = (
+                self._get_statement_line_data(date(2021, 8, 10))[0]
+                + self._get_statement_line_data(date(2021, 8, 13))[0],
+                {},
+            )
+            wizard.action_pull()
+            mock_data.assert_called_once()
+
     def test_wizard_on_journal(self):
         vals = {
             "date_since": self.now - relativedelta(hours=1),
